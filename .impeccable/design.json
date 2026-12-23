@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T18:30:00+00:00",
+  "title": "Design System: Cremeria della Rocca",
+  "extensions": {
+    "colorMeta": {
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#8c8c8c",
+          "#a3a3a3",
+          "#b8b8b8",
+          "#cccccc",
+          "#dcdcdc",
+          "#e8e8e8",
+          "#f3f3f3",
+          "#ffffff"
+        ]
+      },
+      "cocoa-ink": {
+        "role": "neutral",
+        "displayName": "Cocoa Ink",
+        "canonical": "#2b1f19",
+        "tonalRamp": [
+          "#0f0b09",
+          "#1b130f",
+          "#2b1f19",
+          "#42332b",
+          "#5f4d43",
+          "#85736a",
+          "#aea19a",
+          "#d8d0cb"
+        ]
+      },
+      "cocoa-soft": {
+        "role": "neutral",
+        "displayName": "Soft Cocoa",
+        "canonical": "#5a463c",
+        "tonalRamp": [
+          "#1f1814",
+          "#2f241e",
+          "#43342c",
+          "#5a463c",
+          "#7a685f",
+          "#9c8d85",
+          "#c0b6b0",
+          "#e3dedb"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Cocoa Hairline",
+        "canonical": "rgba(43, 31, 25, 0.16)",
+        "tonalRamp": [
+          "rgba(43,31,25,0.9)",
+          "rgba(43,31,25,0.7)",
+          "rgba(43,31,25,0.5)",
+          "rgba(43,31,25,0.32)",
+          "rgba(43,31,25,0.16)",
+          "rgba(43,31,25,0.1)",
+          "rgba(43,31,25,0.06)",
+          "rgba(43,31,25,0.03)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Meadow Green",
+        "canonical": "#8fd6a6",
+        "tonalRamp": [
+          "#1d4a2c",
+          "#2f7a49",
+          "#5fb27c",
+          "#8fd6a6",
+          "#b0e3c1",
+          "#cdeed8",
+          "#e2f5e8",
+          "#f1faf4"
+        ]
+      },
+      "green-deep": {
+        "role": "primary",
+        "displayName": "Pressed Meadow Green",
+        "canonical": "#78c993",
+        "tonalRamp": [
+          "#1a4429",
+          "#2c7146",
+          "#4fa56d",
+          "#78c993",
+          "#9bd8b0",
+          "#bde6cb",
+          "#dbf1e3",
+          "#eef8f2"
+        ]
+      },
+      "green-line": {
+        "role": "primary",
+        "displayName": "Twine Green",
+        "canonical": "#66c184",
+        "tonalRamp": [
+          "#18402a",
+          "#26694a",
+          "#3f9a62",
+          "#66c184",
+          "#8ad0a1",
+          "#afdebe",
+          "#d3eddc",
+          "#ebf7ef"
+        ]
+      },
+      "green-text": {
+        "role": "primary",
+        "displayName": "Stamp Green",
+        "canonical": "#1f7a47",
+        "tonalRamp": [
+          "#0a2f1b",
+          "#135a31",
+          "#1f7a47",
+          "#3a9a64",
+          "#6cb88b",
+          "#a2d3b6",
+          "#d0e9da",
+          "#ebf6f0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Sheet titles and hero headline, heavy and tight."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Recensioni and Dove ci trovi headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Review quotes and button type."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs in Soft Cocoa, 34 to 40ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stamps only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-edge",
+        "value": "linear-gradient(rgba(43,31,25,0.14), transparent) 44px",
+        "purpose": "Top edge of each stacked sheet."
+      },
+      {
+        "name": "rope-lift",
+        "value": "0 2px 4px rgba(43,31,25,0.2)",
+        "purpose": "Under the rope divider."
+      },
+      {
+        "name": "green-button",
+        "value": "0 8px 16px -8px rgba(31,122,71,0.5)",
+        "purpose": "Primary buttons only; deeper on hover."
+      },
+      {
+        "name": "menu-drop",
+        "value": "0 16px 32px -12px rgba(43,31,25,0.35)",
+        "purpose": "Mobile menu popover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All movement."
+      },
+      {
+        "name": "unfold",
+        "value": "0.9s clip-path from top plus 18px rise (hero 1s, 0.25s delay)",
+        "purpose": "Block reveal on entering the viewport."
+      },
+      {
+        "name": "twine-progress",
+        "value": "fill height = scroll progress, min 88px",
+        "purpose": "Left-edge twine tracks scroll."
+      },
+      {
+        "name": "dock-slide",
+        "value": "0.55s translateY(105% to 0)",
+        "purpose": "Quick-action bar after hero."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phones",
+        "value": "max 559px"
+      },
+      {
+        "name": "wide",
+        "value": "760px"
+      },
+      {
+        "name": "large",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single primary action per view (map, order).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Vieni a trovarci</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:0 22px;border-radius:10px;border:2px solid transparent;font:700 1rem/1 'Bricolage Grotesque','Arial Narrow',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s,color .2s;background:#8fd6a6;color:#2b1f19;box-shadow:0 8px 16px -8px rgba(31,122,71,.5);}.ds-btn-primary:hover{background:#78c993;transform:translateY(-2px);}.ds-btn-primary:active{transform:scale(.98);}.ds-btn-primary:focus-visible{outline:3px solid #1f7a47;outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action, cocoa outline on white.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Chiama</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:0 22px;border-radius:10px;border:2px solid transparent;font:700 1rem/1 'Bricolage Grotesque','Arial Narrow',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s,color .2s;background:transparent;color:#2b1f19;border-color:#2b1f19;}.ds-btn-ghost:hover{background:#2b1f19;color:#fff;transform:translateY(-2px);}.ds-btn-ghost:focus-visible{outline:3px solid #1f7a47;outline-offset:3px;}"
+    },
+    {
+      "name": "Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Tilted green rubber-stamp label carrying a real fact.",
+      "html": "<p class=\"ds-stamp\">Per ogni occasione</p>",
+      "css": ".ds-stamp{display:inline-block;margin:8px;font:800 .82rem/1 'Bricolage Grotesque','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#1f7a47;border:2px solid currentColor;border-radius:5px;padding:.55em .7em .5em;rotate:-2.5deg;opacity:.94;}"
+    },
+    {
+      "name": "Review Column",
+      "kind": "custom",
+      "refersTo": "review-column",
+      "description": "Ruled column with stars, quote and source; no box.",
+      "html": "<div class=\"ds-slip\"><span class=\"ds-stars\">★★★★★</span><blockquote>Il migliore a Lugo e in provincia!</blockquote><p class=\"ds-src\">Facebook</p></div>",
+      "css": ".ds-slip{max-width:300px;padding:18px 0 0;border-top:2px solid #2b1f19;display:grid;gap:16px;background:#fff;color:#2b1f19;}.ds-slip blockquote{margin:0;font:700 1.4rem/1.3 'Bricolage Grotesque','Arial Narrow',sans-serif;letter-spacing:-.015em;}.ds-stars{color:#1f7a47;letter-spacing:2px;}.ds-src{margin:0;font:700 .9rem 'Hanken Grotesk',system-ui,sans-serif;color:#5a463c;text-transform:uppercase;letter-spacing:.08em;}"
+    },
+    {
+      "name": "Twine and Rope",
+      "kind": "custom",
+      "refersTo": "green-line",
+      "description": "Green-white diagonal stripe; rope divider between sections.",
+      "html": "<div class=\"ds-rope\"></div>",
+      "css": ".ds-rope{height:10px;background:repeating-linear-gradient(-58deg,#66c184 0 5px,#fff 5px 10px);box-shadow:0 2px 4px rgba(43,31,25,.2);}"
+    },
+    {
+      "name": "Header Bar",
+      "kind": "nav",
+      "refersTo": "button-ghost",
+      "description": "White fixed bar with hairline, logo left, outlined menu right.",
+      "html": "<header class=\"ds-top\"><strong class=\"ds-logo\">Cremeria della Rocca</strong><button class=\"ds-menu\" type=\"button\">Menu</button></header>",
+      "css": ".ds-top{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 12px 0 20px;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(43,31,25,.16);color:#2b1f19;}.ds-logo{font:800 1rem 'Bricolage Grotesque',sans-serif;}.ds-menu{min-height:44px;padding:0 18px;background:transparent;color:#2b1f19;border:2px solid #2b1f19;border-radius:10px;font:700 .95rem/1 'Bricolage Grotesque',sans-serif;cursor:pointer;}.ds-menu:hover{background:#2b1f19;color:#fff;}.ds-menu:focus-visible{outline:3px solid #1f7a47;outline-offset:3px;}"
+    },
+    {
+      "name": "Sheet Heading",
+      "kind": "custom",
+      "refersTo": "typography.display",
+      "description": "Oversized heading set directly on white with the soft top edge of a stacked sheet.",
+      "html": "<section class=\"ds-sheet\"><h2>Torte</h2><p>Per prenotare una torta, chiamaci.</p></section>",
+      "css": ".ds-sheet{position:relative;padding:56px 24px 40px;background:#fff;border-radius:22px 22px 0 0;box-shadow:inset 0 1px 0 rgba(43,31,25,.16);color:#2b1f19;}.ds-sheet::before{content:'';position:absolute;inset:0 0 auto 0;height:44px;background:linear-gradient(to bottom,rgba(43,31,25,.14),transparent);pointer-events:none;}.ds-sheet h2{margin:0 0 12px;font:800 clamp(3rem,15vw,6rem)/1.02 'Bricolage Grotesque','Arial Narrow',sans-serif;letter-spacing:-.03em;}.ds-sheet p{margin:0;color:#5a463c;font:1.0625rem/1.55 'Hanken Grotesk',system-ui,sans-serif;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Wrapped White Page",
+    "overview": "A white page where the type sits directly on the ground, like a pastry-shop counter wrapped for the day. There are no cards, no panels and no tinted fields. Structure comes from scale, hairline rules, a green-white twine running down the left edge, rope dividers between sections, and rubber-stamp labels. Large Bricolage Grotesque headings do the work a box would do elsewhere.\n\nThe page is dense in meaning and light in material: one ink (warm cocoa), one light green, white everywhere else. The green is spent on the twine, the single primary action and the stamps. Sections arrive as stacked sheets that pin and overlap on scroll, each with a soft shadow along its top edge, and unfold open when they enter the viewport.\n\nWhen photos or video are supplied they do not sit in frames. They become the full-bleed background of their section, under a dark gradient, and the type on top turns white.",
+    "keyCharacteristics": [
+      "White ground (#ffffff) with cocoa type set straight onto it, no containers.",
+      "One light green used for twine, rope, the primary button and selection, with a deeper green for stamps, stars, icons and focus.",
+      "Hairline rules and ruled columns instead of boxes.",
+      "Oversized heavy display type against a quiet grotesque body.",
+      "Stacked sticky sheets with round top corners and a soft top shadow.",
+      "Media, when present, is a full-bleed section background with white type."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Green is the only hue. It marks the way (twine), the action (button) and the label (stamp); it is never a heading colour and never washes a whole section. Light greens carry fills and stripes, the deep green carries anything read as text or thin line on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bare Ground Rule",
+        "body": "Text sits on white or on a media background. It never sits on a tinted or translucent box.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Bricolage for headings, buttons, quotes, stamps; Hanken for paragraphs, links, footer. Do not swap them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ground Rule",
+        "body": "Nothing but sheets, rope, the primary button and the menu casts a shadow. Shadows are soft, cocoa-tinted and offset downward, never hard or black.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set type directly on white (#ffffff) in Cocoa Ink (#2b1f19), with Soft Cocoa (#5a463c) for supporting text.",
+      "Do separate things with hairline rules and ruled columns.",
+      "Do use Meadow Green (#8fd6a6) for fills with Cocoa Ink type, Twine Green (#66c184) for stripes, and Stamp Green (#1f7a47) for green text, lines and icons.",
+      "Do keep one green primary button per view, paired with a cocoa ghost button.",
+      "Do put photos and video behind a whole section under the dark gradient and turn its type white.",
+      "Do use `cubic-bezier(0.16, 1, 0.3, 1)` and honour `prefers-reduced-motion`.",
+      "Do keep unknown facts (hours, prices) as honest reserved text."
+    ],
+    "donts": [
+      "Don't wrap content in cards, panels, tinted or translucent boxes.",
+      "Don't use blue, pink, pastel or cream grounds, or a centred hero over three cards.",
+      "Don't put white type on the light green fills, and don't use green for headings or wash a section in green.",
+      "Don't use hard-offset or black shadows.",
+      "Don't frame photos in boxes; they run full-bleed behind the section."
+    ]
+  }
+}

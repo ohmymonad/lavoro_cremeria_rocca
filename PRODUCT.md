@@ -1,0 +1,59 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Static HTML/CSS/JS, no framework and no build step (user's choice). Replaces the current WordPress site at cremeriadellarocca.it. Deploy target not decided.
+
+## Users
+
+People in and around Lugo (Ra), mostly on a phone, deciding where to get gelato or a cake. Primary job: find the shop and walk in (address, opening times, how to get there, call). Secondary: order a tray, cake or semifreddo for home delivery, or call to book a cake for an occasion.
+
+## Product Purpose
+
+Cremeria della Rocca is an artisanal gelateria in Piazza I Maggio 8, 48022 Lugo (RA). The website makes people want to come to the shop and shows what is made there. Success is a visitor who taps "come to the shop" or calls, or goes through to the existing online order flow.
+
+## Positioning
+
+Artisanal gelato, "solo materie prime selezionate", fresh at any hour of the day, with flavours that change by season ("gusti sempre buoni e spesso diversi in base al periodo"). Not only cones: coppe, mono porzioni, vaschette, cakes ("torte per ogni occasione") and semifreddi, with home delivery.
+
+## Operating Context
+
+The online ordering flow lives on a separate site, https://cremeriadellarocca.company.site/, which stays the destination of every order action. The shop is also reachable by phone and social channels.
+
+## Capabilities and Constraints
+
+- Sections that exist today: hero, product categories (Coppe, Solo materie prime selezionate, Mono porzione, Torte), home-delivery/order block, customer reviews, where to find us, social links.
+- Contact (from the current site, verbatim): Piazza I Maggio, 8, 48022 Lugo RA; info@cremeriadellarocca.it; 0545 1920146; 349 8477655. Social: facebook.com/cremeriadellaroccalugo, instagram.com/cremeriadellaroccalugo.
+- Opening hours are NOT published on the current site and are undecided: the page must reserve a place for them without inventing times.
+- No prices or product list on the current site (the menu lives on the external ordering site). None to be invented.
+- Language: Italian. The current cookie notice is in English and needs to be Italian.
+- The user will supply photos and videos later; the build must work with placeholders and drop-in slots for them.
+
+## Brand Commitments
+
+- Name: Cremeria della Rocca (the current site title is "CremeriaDellaRocca | Gelateria Artigianale | Lugo (Ra)").
+- The existing logo (brown) is kept as an asset: https://www.cremeriadellarocca.it/wp-content/uploads/2020/05/Senza-titolo-2-marrone-1.png.
+- Apart from the logo, the user gave full freedom over visual identity.
+- Requested direction (binding): much more modern, mobile-first, more animation (even light) and cinematic/scenic effects, with transparent panels over future photo/video backgrounds for clean, striking effects.
+
+## Evidence on Hand
+
+Four real review excerpts on the current site: Facebook "Il migliore a Lugo e in provincia!"; Tripadvisor "Gelato buonissimo con gusti particolari che non deludono mai" (a customer of over five years, praising cakes and gelato); Foursquare "Gusti sempre buoni e spesso diversi (in base al periodo)"; Facebook "Il gelato fresco a tutte le ore e dei gusti che sono una delizia per il palato. bravissimi." (verified against the live site) No photos or videos exist yet. Do not invent customers, ratings, awards, flavours, prices or opening hours.
+
+## Product Principles
+
+1. The shop comes first: address, hours slot and "come and visit" reachable in one tap from any scroll position on a phone.
+2. Media is the star: layouts are built around full-bleed photo/video backgrounds with translucent panels on top, and must also look right while those assets are missing.
+3. Motion is light and purposeful, and respects reduced-motion preferences.
+4. Only real facts: unknown things stay marked as unknown.
+5. Fast on mid-range phones over mobile data: video is optional, lazy, and has a still fallback.
+
+## Accessibility & Inclusion
+
+Text over media stays legible whatever the background; honor prefers-reduced-motion; touch targets sized for thumbs; Italian-language semantics.

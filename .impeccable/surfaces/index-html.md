@@ -1,0 +1,26 @@
+---
+version: 1
+slug: "index-html"
+primary_target: "index.html"
+related_targets: []
+---
+
+# Home page (index.html)
+
+Mode: Persuade. Visitor: a person in Lugo on a phone deciding where to get gelato or a cake. Action: come to the shop (map / call), secondary: order via cremeriadellarocca.company.site. Proof: four real reviews, real address and phones. Constraints: static HTML/CSS/JS, no build, hours unknown (reserved slot, never invented), no prices, media slots for user's future photos/videos, prefers-reduced-motion honored.
+
+Revision (user, 2026-12-23): the first build (blue sugar paper + translucent glassine cards) was rejected on design; the animation was explicitly approved and must be kept. Instruction: remove everything from cards and put it directly on a white background instead of the blue.
+
+## Direction contract
+
+THESIS: A white page where type sits directly on the ground, tied together by baker's green-white twine and rubber-stamp labels. No cards, no panels, no tinted ground. It refuses the card-on-colour template and the pink gelateria default.
+
+OWN-WORLD: White ground, cocoa-ink type (#2b1f19), one light green (#8fd6a6, deeper #1f7a47 for text) used for twine, the primary action and stamps. Bricolage Grotesque 800 display at large scale, Hanken Grotesk body, both self-hosted. Hairline rules (not boxes) separate things; reviews are ruled columns, not cards. Recognizable with the content removed: white page, green-white twine on the left edge, stamped labels, stacked sheets with a soft top shadow. Photos/videos, when supplied, become full-bleed section backgrounds under a dark gradient with white type.
+
+STORY: The visitor understands in one screen that this is the artisanal gelateria in Piazza I Maggio, Lugo; believes it from four real reviews and the product families; and taps "Vieni a trovarci" (map) or the phone, with order-at-home as the secondary path.
+
+FIRST VIEWPORT (390x844 first): white fixed header bar (logo left, Menu right); the headline "Gelato artigianale, solo materie prime selezionate." set very large directly on white, then the address line, the red "Vieni a trovarci" button and the outlined "Chiama" button; green-white twine visible on the left edge from scroll 0; quick-action bar appears after the hero.
+
+FORM: Own list position 1 world revised by the user to white-on-white typography with twine and stamps (originally pick card "Carta da pasticceria"). seed:d7b8817046c72656
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

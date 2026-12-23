@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-12-23T18:53:26.576Z",
+        "reason": "agent decision, not user-confirmed: .rope::after is the full-width twine divider stripe (design signature, kept by user through palette changes), not a card side border; the site has no cards"
+      }
+    ]
+  }
+}

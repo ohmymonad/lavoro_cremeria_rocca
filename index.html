@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cremeria della Rocca | Gelateria artigianale | Lugo (RA)</title>
+  <meta name="description" content="Gelateria artigianale in Piazza I Maggio 8, a Lugo (RA). Solo materie prime selezionate: gelato, coppe, mono porzioni e torte. Vieni a trovarci o ordina a casa.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=green6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "IceCreamShop",
+    "name": "Cremeria della Rocca",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Piazza I Maggio, 8",
+      "postalCode": "48022",
+      "addressLocality": "Lugo",
+      "addressRegion": "RA",
+      "addressCountry": "IT"
+    },
+    "telephone": ["+39 0545 1920146", "+39 349 8477655"],
+    "email": "info@cremeriadellarocca.it",
+    "sameAs": [
+      "https://www.facebook.com/cremeriadellaroccalugo/",
+      "https://www.instagram.com/cremeriadellaroccalugo/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <!-- Spago rosso e bianco: avanza con lo scroll -->
+  <div class="twine" aria-hidden="true"><span class="twine__fill"></span></div>
+
+  <header class="top">
+    <a class="top__logo" href="#" aria-label="Cremeria della Rocca, torna in alto">
+      <img src="assets/logo-trim.png" alt="Cremeria della Rocca" width="1060" height="150">
+    </a>
+    <nav class="top__nav" aria-label="Sezioni">
+      <a href="#prodotti">Cosa facciamo</a>
+      <a href="#orari">Orari</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#dove">Dove siamo</a>
+    </nav>
+    <a class="top__order" href="https://cremeriadellarocca.company.site/" rel="noopener">Ordina a casa</a>
+    <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="menu" id="menu" hidden>
+      <a href="#prodotti">Cosa facciamo</a>
+      <a href="#orari">Orari</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#dove">Dove siamo</a>
+      <a class="menu__order" href="https://cremeriadellarocca.company.site/" rel="noopener">Ordina a casa</a>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <!-- 1. Primo schermo -->
+    <section class="stage hero" id="top" data-slot="hero">
+      <div class="stage__media" aria-hidden="true"></div>
+
+      <div class="hero__panel unfold reveal-panel">
+        <h1>Gelato artigianale, solo materie prime selezionate.</h1>
+        <p class="hero__where">
+          <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+          Piazza I Maggio, 8 &middot; Lugo (RA)
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+I+Maggio+8+48022+Lugo+RA" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+            Vieni a trovarci
+          </a>
+          <a class="btn btn--ghost" href="tel:+3905451920146">
+            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+            Chiama
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="rope" aria-hidden="true"></div>
+
+    <!-- 2. Quattro fogli che si impilano -->
+    <div class="stack" id="prodotti">
+
+      <section class="stage sheet sheet--left" data-slot="gelato" aria-labelledby="h-gelato">
+        <div class="stage__media" aria-hidden="true"></div>
+        <div class="unfold reveal-panel sheet__panel">
+          <h2 id="h-gelato">Pronto da gustare</h2>
+          <p class="stamp">I gusti cambiano in base al periodo</p>
+        </div>
+      </section>
+
+      <section class="stage sheet sheet--right" data-slot="coppe" aria-labelledby="h-coppe">
+        <div class="stage__media" aria-hidden="true"></div>
+        <div class="unfold reveal-panel sheet__panel">
+          <h2 id="h-coppe">Coppe</h2>
+          <p class="stamp">Per ogni gusto</p>
+        </div>
+      </section>
+
+      <section class="stage sheet sheet--left" data-slot="mono" aria-labelledby="h-mono">
+        <div class="stage__media" aria-hidden="true"></div>
+        <div class="unfold reveal-panel sheet__panel">
+          <h2 id="h-mono">Mono porzione</h2>
+        </div>
+      </section>
+
+      <section class="stage sheet sheet--right" data-slot="torte" aria-labelledby="h-torte">
+        <div class="stage__media" aria-hidden="true"></div>
+        <div class="unfold reveal-panel sheet__panel">
+          <h2 id="h-torte">Torte</h2>
+          <p class="stamp">Per ogni occasione</p>
+          <p>Per prenotare una torta, chiamaci.</p>
+          <a class="btn btn--primary" href="tel:+3905451920146">
+            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+            0545 1920146
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Orari e ordine a casa -->
+    <section class="stage duo" id="orari" data-slot="casa" aria-label="Orari e ordini">
+      <div class="stage__media" aria-hidden="true"></div>
+
+      <div class="duo__grid">
+        <div class="unfold reveal-panel">
+          <h2>Orari</h2>
+          <p>Gli orari non sono ancora pubblicati online. Per sapere se siamo aperti, chiamaci prima di passare.</p>
+          <a class="btn btn--ghost" href="tel:+3905451920146">
+            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+            0545 1920146
+          </a>
+        </div>
+
+        <div class="unfold reveal-panel">
+          <h2>Fresco in ogni momento della giornata</h2>
+          <p>Puoi ordinare la tua vaschetta, torta o semifreddo comodamente da casa tua. Te lo portiamo anche a casa!</p>
+          <a class="btn btn--primary" href="https://cremeriadellarocca.company.site/" rel="noopener">
+            Ordina qui
+            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="rope" aria-hidden="true"></div>
+
+    <!-- 4. Recensioni (testi reali dal sito attuale) -->
+    <section class="reviews" id="recensioni" aria-labelledby="h-rec">
+      <h2 id="h-rec">I nostri clienti dicono</h2>
+      <ul class="reviews__list">
+        <li class="slip">
+          <p class="stars" role="img" aria-label="5 stelle su 5">
+            <svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg>
+          </p>
+          <blockquote>Il migliore a Lugo e in provincia!</blockquote>
+          <p class="slip__src">Facebook</p>
+        </li>
+        <li class="slip">
+          <p class="stars" role="img" aria-label="5 stelle su 5">
+            <svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg>
+          </p>
+          <blockquote>Gelato buonissimo con gusti particolari che non deludono mai.</blockquote>
+          <p class="slip__src">Tripadvisor</p>
+        </li>
+        <li class="slip">
+          <p class="stars" role="img" aria-label="5 stelle su 5">
+            <svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg>
+          </p>
+          <blockquote>Gusti sempre buoni e spesso diversi (in base al periodo).</blockquote>
+          <p class="slip__src">Foursquare</p>
+        </li>
+        <li class="slip">
+          <p class="stars" role="img" aria-label="5 stelle su 5">
+            <svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg>
+          </p>
+          <blockquote>Il gelato fresco a tutte le ore e dei gusti che sono una delizia per il palato. Bravissimi.</blockquote>
+          <p class="slip__src">Facebook</p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="rope" aria-hidden="true"></div>
+
+    <!-- 5. Dove ci trovi -->
+    <section class="dove" id="dove" aria-labelledby="h-dove">
+      <h2 id="h-dove">Dove ci trovi</h2>
+      <address class="dove__addr">
+        Piazza I Maggio, 8<br>48022 Lugo (RA)
+      </address>
+
+      <div class="actions">
+        <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+I+Maggio+8+48022+Lugo+RA" rel="noopener">
+          <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+          Come arrivare
+        </a>
+        <a class="btn btn--ghost" href="tel:+3905451920146">
+          <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+          0545 1920146
+        </a>
+        <a class="btn btn--ghost" href="tel:+393498477655">
+          <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+          349 8477655
+        </a>
+      </div>
+
+      <ul class="dove__links">
+        <li><a href="mailto:info@cremeriadellarocca.it"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>info@cremeriadellarocca.it</a></li>
+        <li><a href="https://www.instagram.com/cremeriadellaroccalugo/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
+        <li><a href="https://www.facebook.com/cremeriadellaroccalugo/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Cremeria della Rocca &middot; Gelateria artigianale &middot; Piazza I Maggio, 8, Lugo (RA)</p>
+  </footer>
+
+  <!-- Sempre a portata di pollice, compare dopo il primo schermo -->
+  <div class="dock" id="dock" role="group" aria-label="Azioni rapide">
+    <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+I+Maggio+8+48022+Lugo+RA" rel="noopener">
+      <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+      Vieni a trovarci
+    </a>
+    <a class="btn btn--ghost btn--icon" href="tel:+3905451920146" aria-label="Chiama la gelateria">
+      <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+    </a>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+      <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="js/main.js?v=green6" defer></script>
+</body>
+</html>

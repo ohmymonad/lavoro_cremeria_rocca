@@ -1,0 +1,206 @@
+---
+name: Cremeria della Rocca
+description: Artisan gelateria in Lugo, set as type directly on white and tied together with green-white baker's twine and rubber stamps.
+colors:
+  paper-white: "#ffffff"
+  cocoa-ink: "#2b1f19"
+  cocoa-soft: "#5a463c"
+  hairline: "rgba(43, 31, 25, 0.16)"
+  green: "#8fd6a6"
+  green-deep: "#78c993"
+  green-line: "#66c184"
+  green-text: "#1f7a47"
+typography:
+  display:
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "clamp(3rem, 15vw, 6rem)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.4rem, 11vw, 4.8rem)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "1.4rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
+  body:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "0.82rem"
+    fontWeight: 800
+    letterSpacing: "0.1em"
+rounded:
+  stamp: "5px"
+  control: "10px"
+  sheet: "22px"
+spacing:
+  twine: "6px"
+  bar: "68px"
+  gutter: "clamp(18px, 5vw, 40px)"
+  section: "clamp(56px, 12vw, 120px)"
+components:
+  button-primary:
+    backgroundColor: "{colors.green}"
+    textColor: "{colors.cocoa-ink}"
+    typography: "{typography.title}"
+    rounded: "{rounded.control}"
+    height: "52px"
+    padding: "0 22px"
+  button-primary-hover:
+    backgroundColor: "{colors.green-deep}"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.cocoa-ink}"
+    rounded: "{rounded.control}"
+    height: "52px"
+    padding: "0 22px"
+  button-ghost-hover:
+    backgroundColor: "{colors.cocoa-ink}"
+    textColor: "{colors.paper-white}"
+  stamp:
+    textColor: "{colors.green-text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.stamp}"
+    padding: "0.55em 0.7em 0.5em"
+  review-column:
+    textColor: "{colors.cocoa-ink}"
+    typography: "{typography.title}"
+    padding: "18px 0 0"
+---
+
+# Design System: Cremeria della Rocca
+
+## Overview
+
+**Creative North Star: "The Wrapped White Page"**
+
+A white page where the type sits directly on the ground, like a pastry-shop counter wrapped for the day. There are no cards, no panels and no tinted fields. Structure comes from scale, hairline rules, a green-white twine running down the left edge, rope dividers between sections, and rubber-stamp labels. Large Bricolage Grotesque headings do the work a box would do elsewhere.
+
+The page is dense in meaning and light in material: one ink (warm cocoa), one light green, white everywhere else. The green is the only colour and is spent on the twine, the single primary action and the stamps. Sections arrive as stacked sheets that pin and overlap on scroll, each with a soft shadow along its top edge, and unfold open when they enter the viewport.
+
+When photos or video are supplied they do not sit in frames. They become the full-bleed background of their section, under a dark gradient, and the type on top turns white.
+
+**Key Characteristics:**
+- White ground (#ffffff) with cocoa type set straight onto it, no containers.
+- One light green used for twine, rope, the primary button and selection, with a deeper green for stamps, stars, icons and focus.
+- Hairline rules and ruled columns instead of boxes.
+- Oversized heavy display type against a quiet grotesque body.
+- Stacked sticky sheets with round top corners and a soft top shadow.
+- Media, when present, is a full-bleed section background with white type.
+
+## Colors
+
+A single light green on white with warm cocoa ink; no secondary hue.
+
+### Primary
+- **Meadow Green** (`{colors.green}`): fills only. The primary button, the order entry in the mobile menu, text selection. Type on it is Cocoa Ink, never white.
+- **Meadow Green, Pressed** (`{colors.green-deep}`): hover and pressed state of green fills, including the order entry in the mobile menu.
+- **Twine Green** (`{colors.green-line}`): stripes and solid lines. The left-edge twine (green-white), the horizontal rope dividers (green-white) and the scrollbar thumb.
+- **Stamp Green** (`{colors.green-text}`): green used as text or thin line on white: stamp borders and lettering, review stars, map-pin icons, focus ring. Much deeper than the fills to keep contrast on white.
+
+### Neutral
+- **Paper White** (`{colors.paper-white}`): the page, every section, the header bar and the quick-action bar (the bars at 94% and 96% opacity).
+- **Cocoa Ink** (`{colors.cocoa-ink}`): headings, body, outlined buttons, the rule above each review.
+- **Soft Cocoa** (`{colors.cocoa-soft}`): supporting paragraphs, address line, review source, footer.
+- **Hairline** (`{colors.hairline}`): 1px borders on the bars, menu items, footer. A cocoa tint, never grey.
+
+### Named Rules
+**The One Green Rule.** Green is the only hue. It marks the way (twine), the action (button) and the label (stamp); it is never a heading colour and never washes a whole section. Light greens carry fills and stripes, the deep green carries anything read as text or thin line on white.
+**The Bare Ground Rule.** Text sits on white or on a media background. It never sits on a tinted or translucent box.
+
+## Typography
+
+**Display Font:** Bricolage Grotesque (with Arial Narrow, sans-serif), self-hosted variable 200 to 800
+**Body Font:** Hanken Grotesk (with system-ui, sans-serif), self-hosted variable 100 to 900
+
+**Character:** Bricolage is loud and slightly quirky at weight 800 with tight tracking; Hanken is plain and readable. Bricolage speaks, Hanken explains.
+
+### Hierarchy
+- **Display** (800, clamp(3rem, 15vw, 6rem), 1.02): section sheet titles (Pronto da gustare, Coppe, Mono porzione, Torte). The hero h1 is clamp(2.6rem, 12.2vw, 5.8rem).
+- **Headline** (800, clamp(2.4rem, 11vw, 4.8rem), 1.02): Recensioni and Dove ci trovi; the Orari pair uses clamp(2.1rem, 9vw, 3.4rem).
+- **Title** (700, 1.4rem, 1.3, -0.015em): review quotes. Buttons are Bricolage 700 at 1rem; the address is Bricolage 700 at clamp(1.6rem, 7vw, 2.6rem).
+- **Body** (400, 1.0625rem, 1.55; 1.125rem from 760px): paragraphs in Soft Cocoa, capped at 34ch to 40ch.
+- **Label** (800, 0.82rem, 0.1em tracking, uppercase): stamps only. Review source is Hanken 700, 0.9rem, 0.08em, uppercase.
+
+### Named Rules
+**The Two-Voice Rule.** Bricolage for headings, buttons, quotes, stamps; Hanken for paragraphs, links, footer. Do not swap them.
+
+## Layout
+
+Mobile-first, designed at 390px. A fixed 6px twine column sits at the left edge; every content block pads left by twine width plus gutter (clamp(18px, 5vw, 40px)), so type never touches the twine. From 1100px hero and sheets use a 56px side padding. Sections breathe with clamp(56px, 12vw, 120px) vertical padding.
+
+The hero fills 100vh with type vertically centred (bottom-aligned when it has media). Four sheets form the product stack, each min 52svh, alternating left and right alignment, content width capped at 520px. Orari and ordering sit in a two-column grid from 760px (1fr to 1.2fr, max 1100px). Reviews are a horizontal scroll-snap row on phones (78vw columns, max 300px) and four equal columns from 760px. Below 560px, action buttons stretch full width. Tap targets are 44px or taller.
+
+## Elevation & Depth
+
+Depth is paper-stacking, not floating. The page itself is flat white. Sheets are pinned (position sticky, top 0) and overlap, with a 22px round on their top corners, a 1px inner hairline on the top edge and a 44px soft cocoa gradient (14% to transparent) just under that edge so each sheet reads as laid over the last.
+
+### Shadow Vocabulary
+- **Sheet edge** (`linear-gradient(rgba(43,31,25,0.14), transparent)`, 44px): top of every sheet.
+- **Rope lift** (`box-shadow: 0 2px 4px rgba(43,31,25,0.2)`): under the rope divider.
+- **Green button** (`0 8px 16px -8px rgba(31,122,71,0.5)`, `0 12px 20px -8px rgba(31,122,71,0.6)` on hover): only on primary buttons.
+- **Menu drop** (`0 16px 32px -12px rgba(43,31,25,0.35)`): the mobile menu popover only.
+
+### Named Rules
+**The Flat Ground Rule.** Nothing but sheets, rope, the primary button and the menu casts a shadow. Shadows are soft, cocoa-tinted and offset downward, never hard or black.
+
+## Shapes
+
+Sharp-ish and practical. Buttons and menu toggle have 10px corners; stamps 5px; sheets 22px on the top corners only. Everything else is rectangular and ruled: 1px hairlines for bars and menu items, 2px cocoa rule above each review, 2px borders on outline buttons and stamps. Stamps are tilted -2.5deg. The twine and rope use a repeating green-white diagonal stripe at -58deg (4px bands on the twine, 5px on the rope, 10px tall).
+
+## Components
+
+### Buttons
+- **Shape:** 10px corners, 52px tall (48px in the quick-action bar), 22px side padding, Bricolage 700 at 1rem, 2px border.
+- **Primary (`.btn--primary`):** Meadow Green fill, Cocoa Ink type, soft green shadow. One per view. Hover: Pressed green, lifts 2px. Active: returns and scales to 0.98.
+- **Ghost (secondary):** transparent, cocoa 2px outline and type; hover fills with Cocoa Ink and white type. On media backgrounds the outline and type turn white and the hover fills white.
+- **Icon:** 52px square (48px in the dock), used for the phone action.
+
+### Header bar
+White fixed bar (94% opacity, 68px, hairline below). Logo on the left, section links and an outlined "Ordina a casa" button from 760px; below that a "Menu" outline button opens a hairline-bordered popover with 52px rows and a green order row.
+
+### Quick-action bar
+Fixed bottom white bar (96% opacity, hairline above) with a green primary map button and an icon phone button. Slides up after the hero is seen and leaves when the Dove ci trovi section appears.
+
+### Stamp (signature)
+Small uppercase Bricolage label in Stamp Green with a 2px border, 5px corners, tilted -2.5deg. Carries a real fact ("I gusti cambiano in base al periodo", "Per ogni occasione"). White on media backgrounds.
+
+### Twine and rope (signature)
+A fixed left-edge twine whose green-white fill grows with scroll progress (minimum 88px, so it shows at scroll 0). Rope is a 10px full-width stripe separating hero, orari and reviews, and dove.
+
+### Review column
+A top 2px cocoa rule, five Stamp Green stars, a Bricolage quote and an uppercase source line, all on white. No box, no fill.
+
+### Media stage
+Every section may take a full-bleed photo or video behind its content. With media present, a gradient (rgba(20,12,8) 0.78 at the bottom, 0.2 at 65%, 0.35 at the top) lies over it, the section turns text white, the hero and sheets bottom-align, and sheets grow to 100vh. Media fades in over 0.9s once loaded.
+
+### Motion
+One authored moment: blocks unfold open by clip-path from the top with an 18px rise, 0.9s on `cubic-bezier(0.16, 1, 0.3, 1)` (hero 1s with a 0.25s delay), triggered on entering the viewport. Twine fill tracks scroll; sheets stack by sticky positioning. All reveal and transition motion is disabled under `prefers-reduced-motion: reduce`.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** set type directly on white (#ffffff) in Cocoa Ink (#2b1f19), with Soft Cocoa (#5a463c) for supporting text.
+- **Do** separate things with hairline rules and ruled columns.
+- **Do** use Meadow Green (#8fd6a6) for fills with Cocoa Ink type, Twine Green (#66c184) for stripes, and Stamp Green (#1f7a47) for green text, lines and icons.
+- **Do** keep one green primary button per view, paired with a cocoa ghost button.
+- **Do** put photos and video behind a whole section under the dark gradient and turn its type white.
+- **Do** use `cubic-bezier(0.16, 1, 0.3, 1)` and honour `prefers-reduced-motion`.
+- **Do** keep unknown facts (hours, prices) as honest reserved text.
+
+### Don't:
+- **Don't** wrap content in cards, panels, tinted or translucent boxes.
+- **Don't** use blue, pink, pastel or cream grounds, or a centred hero over three cards.
+- **Don't** put white type on the light green fills, and don't use green for headings or wash a section in green.
+- **Don't** use hard-offset or black shadows.
+- **Don't** frame photos in boxes; they run full-bleed behind the section.
