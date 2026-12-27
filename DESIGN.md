@@ -1,6 +1,6 @@
 ---
 name: Cremeria della Rocca
-description: Artisan gelateria in Lugo, set as type directly on white and tied together with green-white baker's twine and rubber stamps.
+description: Artisan gelateria in Lugo, highly refined: elegant Bodoni type set directly on white, thin rules, green-white baker's twine and rubber stamps.
 colors:
   paper-white: "#ffffff"
   cocoa-ink: "#2b1f19"
@@ -12,32 +12,49 @@ colors:
   green-text: "#1f7a47"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
     fontSize: "clamp(3rem, 15vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.03em"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.02em"
+    fontVariation: "'opsz' 10 (phones), 'opsz' 26 (from 760px)"
   headline:
-    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
     fontSize: "clamp(2.4rem, 11vw, 4.8rem)"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.03em"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.02em"
+    fontVariation: "'opsz' 10 (phones), 'opsz' 26 (from 760px)"
   title:
-    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
-    fontSize: "1.4rem"
-    fontWeight: 700
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "1.5rem"
+    fontWeight: 500
     lineHeight: 1.3
-    letterSpacing: "-0.015em"
+    letterSpacing: "-0.01em"
+    fontVariation: "'opsz' 14"
+  address:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(1.6rem, 7vw, 2.6rem)"
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
+    fontVariation: "'opsz' 20"
   body:
     fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
+  button:
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.01em"
   label:
-    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
-    fontSize: "0.82rem"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "0.8rem"
     fontWeight: 800
+    lineHeight: 1
     letterSpacing: "0.1em"
 rounded:
   stamp: "5px"
@@ -52,7 +69,7 @@ components:
   button-primary:
     backgroundColor: "{colors.green}"
     textColor: "{colors.cocoa-ink}"
-    typography: "{typography.title}"
+    typography: "{typography.button}"
     rounded: "{rounded.control}"
     height: "52px"
     padding: "0 22px"
@@ -61,6 +78,7 @@ components:
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.cocoa-ink}"
+    typography: "{typography.button}"
     rounded: "{rounded.control}"
     height: "52px"
     padding: "0 22px"
@@ -84,17 +102,18 @@ components:
 
 **Creative North Star: "The Wrapped White Page"**
 
-A white page where the type sits directly on the ground, like a pastry-shop counter wrapped for the day. There are no cards, no panels and no tinted fields. Structure comes from scale, hairline rules, a green-white twine running down the left edge, rope dividers between sections, and rubber-stamp labels. Large Bricolage Grotesque headings do the work a box would do elsewhere.
+A white page where the type sits directly on the ground, like a pastry-shop counter wrapped for the day. The style is highly refined and elegant: restraint, generous white space and thin rules do the work that ornament would do elsewhere. There are no cards, no panels and no tinted fields. Structure comes from scale, hairline rules, a green-white twine running down the left edge, rope dividers between sections, and rubber-stamp labels. Large Bodoni Moda headings, light in colour and high in contrast, do the work a box would do elsewhere.
 
 The page is dense in meaning and light in material: one ink (warm cocoa), one light green, white everywhere else. The green is the only colour and is spent on the twine, the single primary action and the stamps. Sections arrive as stacked sheets that pin and overlap on scroll, each with a soft shadow along its top edge, and unfold open when they enter the viewport.
 
 When photos or video are supplied they do not sit in frames. They become the full-bleed background of their section, under a dark gradient, and the type on top turns white.
 
 **Key Characteristics:**
+- Highly refined: restraint, white space and thin rules over decoration.
 - White ground (#ffffff) with cocoa type set straight onto it, no containers.
 - One light green used for twine, rope, the primary button and selection, with a deeper green for stamps, stars, icons and focus.
 - Hairline rules and ruled columns instead of boxes.
-- Oversized heavy display type against a quiet grotesque body.
+- Oversized Bodoni Moda display at medium weight against a quiet grotesque body and functional UI.
 - Stacked sticky sheets with round top corners and a soft top shadow.
 - Media, when present, is a full-bleed section background with white type.
 
@@ -117,23 +136,27 @@ A single light green on white with warm cocoa ink; no secondary hue.
 ### Named Rules
 **The One Green Rule.** Green is the only hue. It marks the way (twine), the action (button) and the label (stamp); it is never a heading colour and never washes a whole section. Light greens carry fills and stripes, the deep green carries anything read as text or thin line on white.
 **The Bare Ground Rule.** Text sits on white or on a media background. It never sits on a tinted or translucent box.
+**The Refinement Rule.** Refinement over decoration. Restraint, white space and thin rules (1px hairlines, a 2px cocoa rule above reviews) carry the design; add space or remove an element before adding an ornament, fill or effect.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque (with Arial Narrow, sans-serif), self-hosted variable 200 to 800
-**Body Font:** Hanken Grotesk (with system-ui, sans-serif), self-hosted variable 100 to 900
+**Display Font:** Bodoni Moda (with Bodoni 72, Didot, Times New Roman, serif), self-hosted variable, weight 400 to 900, optical size 6 to 96
+**Body and UI Font:** Hanken Grotesk (with system-ui, sans-serif), self-hosted variable 100 to 900
 
-**Character:** Bricolage is loud and slightly quirky at weight 800 with tight tracking; Hanken is plain and readable. Bricolage speaks, Hanken explains.
+**Character:** Bodoni Moda is an elegant, high-contrast didone, set at medium weight (500) with tight tracking; Hanken is plain and readable. The serif speaks in headlines, quotes and the address; the sans explains and does every functional job.
 
 ### Hierarchy
-- **Display** (800, clamp(3rem, 15vw, 6rem), 1.02): section sheet titles (Pronto da gustare, Coppe, Mono porzione, Torte). The hero h1 is clamp(2.6rem, 12.2vw, 5.8rem).
-- **Headline** (800, clamp(2.4rem, 11vw, 4.8rem), 1.02): Recensioni and Dove ci trovi; the Orari pair uses clamp(2.1rem, 9vw, 3.4rem).
-- **Title** (700, 1.4rem, 1.3, -0.015em): review quotes. Buttons are Bricolage 700 at 1rem; the address is Bricolage 700 at clamp(1.6rem, 7vw, 2.6rem).
-- **Body** (400, 1.0625rem, 1.55; 1.125rem from 760px): paragraphs in Soft Cocoa, capped at 34ch to 40ch.
-- **Label** (800, 0.82rem, 0.1em tracking, uppercase): stamps only. Review source is Hanken 700, 0.9rem, 0.08em, uppercase.
+- **Display** (500, clamp(3rem, 15vw, 6rem), 1.04, -0.02em): section sheet titles (Pronto da gustare, Coppe, Mono porzione, Torte). The hero h1 is clamp(2.6rem, 12.2vw, 5.8rem). Optical size is fixed by hand: `opsz` 10 on phones, `opsz` 26 from 760px (automatic optical sizing is off).
+- **Headline** (500, clamp(2.4rem, 11vw, 4.8rem), 1.04, -0.02em): Recensioni and Dove ci trovi; the Orari pair uses clamp(2.1rem, 9vw, 3.4rem). Same opsz as Display.
+- **Title** (Bodoni Moda 500, 1.5rem, 1.3, -0.01em, `opsz` 14): review quotes.
+- **Address** (Bodoni Moda 500, clamp(1.6rem, 7vw, 2.6rem), 1.15, -0.01em, `opsz` 20): the address in Dove ci trovi.
+- **Body** (Hanken 400, 1.0625rem, 1.55; 1.125rem from 760px): paragraphs in Soft Cocoa, capped at 34ch to 40ch.
+- **Button / nav / menu** (Hanken 700, 1rem, 0.01em; header buttons 0.95rem, menu rows 1.05rem; desktop nav links 600): all functional text.
+- **Label** (Hanken 800, 0.8rem, 0.1em tracking, uppercase): stamps only. Review source is Hanken 700, 0.9rem, 0.08em, uppercase.
 
 ### Named Rules
-**The Two-Voice Rule.** Bricolage for headings, buttons, quotes, stamps; Hanken for paragraphs, links, footer. Do not swap them.
+**The Two-Voice Rule.** Bodoni Moda for headlines, review quotes and the address only; Hanken Grotesk for everything functional (buttons, nav, menu, stamps, paragraphs, links, footer). Do not swap them.
+**The Low Optical Size Rule.** Keep Bodoni Moda `opsz` low (10 on phones, 26 from 760px; 14 and 20 for quote and address). A higher optical size thins the hairlines until they vanish (the bar of the "e" disappears). This was tested; do not raise it.
 
 ## Layout
 
@@ -161,7 +184,7 @@ Sharp-ish and practical. Buttons and menu toggle have 10px corners; stamps 5px; 
 ## Components
 
 ### Buttons
-- **Shape:** 10px corners, 52px tall (48px in the quick-action bar), 22px side padding, Bricolage 700 at 1rem, 2px border.
+- **Shape:** 10px corners, 52px tall (48px in the quick-action bar), 22px side padding, Hanken 700 at 1rem, 2px border.
 - **Primary (`.btn--primary`):** Meadow Green fill, Cocoa Ink type, soft green shadow. One per view. Hover: Pressed green, lifts 2px. Active: returns and scales to 0.98.
 - **Ghost (secondary):** transparent, cocoa 2px outline and type; hover fills with Cocoa Ink and white type. On media backgrounds the outline and type turn white and the hover fills white.
 - **Icon:** 52px square (48px in the dock), used for the phone action.
@@ -173,13 +196,13 @@ White fixed bar (94% opacity, 68px, hairline below). Logo on the left, section l
 Fixed bottom white bar (96% opacity, hairline above) with a green primary map button and an icon phone button. Slides up after the hero is seen and leaves when the Dove ci trovi section appears.
 
 ### Stamp (signature)
-Small uppercase Bricolage label in Stamp Green with a 2px border, 5px corners, tilted -2.5deg. Carries a real fact ("I gusti cambiano in base al periodo", "Per ogni occasione"). White on media backgrounds.
+Small uppercase Hanken 800 label (0.8rem, 0.1em) in Stamp Green with a 2px border, 5px corners, tilted -2.5deg. Carries a real fact ("I gusti cambiano in base al periodo", "Per ogni occasione"). White on media backgrounds.
 
 ### Twine and rope (signature)
 A fixed left-edge twine whose green-white fill grows with scroll progress (minimum 88px, so it shows at scroll 0). Rope is a 10px full-width stripe separating hero, orari and reviews, and dove.
 
 ### Review column
-A top 2px cocoa rule, five Stamp Green stars, a Bricolage quote and an uppercase source line, all on white. No box, no fill.
+A top 2px cocoa rule, five Stamp Green stars, a Bodoni Moda quote (500, 1.5rem) and an uppercase source line, all on white. No box, no fill.
 
 ### Media stage
 Every section may take a full-bleed photo or video behind its content. With media present, a gradient (rgba(20,12,8) 0.78 at the bottom, 0.2 at 65%, 0.35 at the top) lies over it, the section turns text white, the hero and sheets bottom-align, and sheets grow to 100vh. Media fades in over 0.9s once loaded.
@@ -190,6 +213,8 @@ One authored moment: blocks unfold open by clip-path from the top with an 18px r
 ## Do's and Don'ts
 
 ### Do:
+- **Do** pursue a highly refined look: restraint, white space and thin rules before any decoration.
+- **Do** set headlines, review quotes and the address in Bodoni Moda 500 with a low optical size; set everything functional in Hanken Grotesk.
 - **Do** set type directly on white (#ffffff) in Cocoa Ink (#2b1f19), with Soft Cocoa (#5a463c) for supporting text.
 - **Do** separate things with hairline rules and ruled columns.
 - **Do** use Meadow Green (#8fd6a6) for fills with Cocoa Ink type, Twine Green (#66c184) for stripes, and Stamp Green (#1f7a47) for green text, lines and icons.
@@ -199,6 +224,8 @@ One authored moment: blocks unfold open by clip-path from the top with an 18px r
 - **Do** keep unknown facts (hours, prices) as honest reserved text.
 
 ### Don't:
+- **Don't** use Bodoni Moda for buttons, nav, menu, stamps or paragraphs, and don't raise its optical size or weight above what the build uses (hairlines vanish).
+- **Don't** add ornament, fills, heavy weights or effects to compensate for white space; refinement is the point.
 - **Don't** wrap content in cards, panels, tinted or translucent boxes.
 - **Don't** use blue, pink, pastel or cream grounds, or a centred hero over three cards.
 - **Don't** put white type on the light green fills, and don't use green for headings or wash a section in green.

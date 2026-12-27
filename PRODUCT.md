@@ -20,6 +20,8 @@ Cremeria della Rocca is an artisanal gelateria in Piazza I Maggio 8, 48022 Lugo 
 
 ## Positioning
 
+Tone and register: highly refined. The shop presents itself as a quiet, elegant, high-craft pasticceria-gelateria: restraint, precision and classical typographic elegance over playfulness, discounts or novelty. Refined does not mean cold or exclusive; it means every detail looks chosen.
+
 Artisanal gelato, "solo materie prime selezionate", fresh at any hour of the day, with flavours that change by season ("gusti sempre buoni e spesso diversi in base al periodo"). Not only cones: coppe, mono porzioni, vaschette, cakes ("torte per ogni occasione") and semifreddi, with home delivery.
 
 ## Operating Context
@@ -41,6 +43,7 @@ The online ordering flow lives on a separate site, https://cremeriadellarocca.co
 - The existing logo (brown) is kept as an asset: https://www.cremeriadellarocca.it/wp-content/uploads/2020/05/Senza-titolo-2-marrone-1.png.
 - Apart from the logo, the user gave full freedom over visual identity.
 - Requested direction (binding): much more modern, mobile-first, more animation (even light) and cinematic/scenic effects, with transparent panels over future photo/video backgrounds for clean, striking effects.
+- Style (binding, added 2026-12-27): highly refined and elegant. Headlines use a high-contrast Italian didone serif (Bodoni Moda) set large; everything functional (buttons, labels, navigation, body) stays in a clean humanist sans (Hanken Grotesk). Generous white space, thin rules, calm motion, one accent colour (light green). No playful or cartoonish type, no decorative flourishes without a job.
 
 ## Evidence on Hand
 
@@ -53,6 +56,7 @@ Four real review excerpts on the current site: Facebook "Il migliore a Lugo e in
 3. Motion is light and purposeful, and respects reduced-motion preferences.
 4. Only real facts: unknown things stay marked as unknown.
 5. Fast on mid-range phones over mobile data: video is optional, lazy, and has a still fallback.
+6. Refinement is the style: elegant type, restraint, space and precision. When in doubt remove, enlarge the margin, or lighten the touch rather than add.
 
 ## Accessibility & Inclusion
 
