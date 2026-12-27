@@ -29,7 +29,8 @@
    * Qui si scrive solo --p sulla scena; titolo e sfondo lo leggono in CSS.
    *
    * DISSOLVENZA (solo la prima scena): nel transito fra la prima e la seconda scena la seconda non
-   * scivola sopra: sta gia' ferma sotto e la prima sfuma. L'opacita' e' ancora una funzione pura di
+   * scivola sopra: sta gia' ferma sotto e la prima sfuma. La prima scena non ha corsa (.runway--none):
+   * il suo titolo non si muove mai (p = 0) e la dissolvenza comincia dal primo pixel di scorrimento. L'opacita' e' ancora una funzione pura di
    * scrollY: f = progressAt(scrollY, fine corsa della prima, lunghezza del tratto .fade-gap),
    * opacita' = 1 - f. In salita e' lo stesso valore al contrario: nessun effetto "slot machine".
    *
@@ -92,7 +93,7 @@
     scenes.forEach(function (sc, i) {
       // il blocco si apre quando la scena sta per entrare; dopo la prima scena (che sfuma) quando comincia la dissolvenza
       var prev = scenes[i - 1];
-      var revealAt = prev && prev.fade ? prev.start + prev.runway - vh * 0.1 : sc.start - vh * 0.8;
+      var revealAt = prev && prev.fade ? prev.start + prev.runway + 1 : sc.start - vh * 0.8;
       if (!sc.shown && y >= revealAt) {
         sc.shown = true;
         sc.panels.forEach(function (el) { el.classList.add("is-in"); });
@@ -111,9 +112,9 @@
         sc.el.style.setProperty("--p", p.toFixed(4));
       }
     });
-    if (dock && scenes.length) { // barra rapida: dopo il primo schermo, non sull'ultimo
+    if (dock && scenes.length) { // barra rapida: da meta' dissolvenza del primo schermo, non sull'ultimo
       var first = scenes[0], last = scenes[scenes.length - 1];
-      dock.classList.toggle("is-on", y >= first.start + first.runway && y < last.start);
+      dock.classList.toggle("is-on", y >= first.start + first.runway + first.fadeLen / 2 && y < last.start);
     }
   }
 
