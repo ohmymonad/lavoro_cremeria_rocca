@@ -28,6 +28,11 @@
    * non hanno transition ne' animation a tempo (vedi css/style.css, sezione "Scene").
    * Qui si scrive solo --p sulla scena; titolo e sfondo lo leggono in CSS.
    *
+   * DISSOLVENZA (solo la prima scena): nel transito fra la prima e la seconda scena la seconda non
+   * scivola sopra: sta gia' ferma sotto e la prima sfuma. L'opacita' e' ancora una funzione pura di
+   * scrollY: f = progressAt(scrollY, fine corsa della prima, lunghezza del tratto .fade-gap),
+   * opacita' = 1 - f. In salita e' lo stesso valore al contrario: nessun effetto "slot machine".
+   *
    * PUNTI DI RIPOSO: lo scorrimento e' libero dentro una corsa (p tra 0 e 1: e' lo scorrimento che
    * muove i titoli). Il tratto in cui una scena ne copre un'altra, da fine corsa (p = 1) all'inizio
    * della corsa successiva, e' solo transito: se lo scorrimento si ferma li', la pagina si assesta
@@ -46,12 +51,14 @@
       el: el, spacer: spacer, title: el.querySelector("[data-title]"),
       side: el.classList.contains("scene--even") ? "right" : "left",
       panels: Array.prototype.slice.call(el.querySelectorAll(".unfold")),
+      fade: el.hasAttribute("data-fade-out"), fadeLen: 0, f: -1,
       start: 0, runway: 0, p: -1, shown: false
     };
   });
 
   // Geometria: dipende solo dal layout, non dalla posizione di scorrimento. Si ricalcola solo
   // al caricamento, al ridimensionamento e a font pronti, mai durante lo scorrimento.
+  var fadeGap = document.querySelector(".fade-gap");
   function measure() {
     var vw = document.documentElement.clientWidth;
     var topSpot = (parseFloat(getComputedStyle(root).getPropertyValue("--bar")) || 68) + 8;
@@ -61,6 +68,7 @@
       // la scena e' sticky, il suo spacer no: la sua posizione e' stabile
       sc.start = sc.spacer.getBoundingClientRect().top + window.scrollY - sc.el.offsetHeight;
       sc.runway = reduced ? 0 : sc.spacer.offsetHeight;
+      if (sc.fade) { sc.fadeLen = fadeGap ? fadeGap.offsetHeight : 0; sc.f = -1; }
       if (!sc.title) return;
       // posizione naturale del titolo dentro la scena (offset* ignora le transform)
       var x = 0, y = 0, node = sc.title, guard = 0;
@@ -81,10 +89,21 @@
   var dock = document.getElementById("dock");
   function frame() {
     var y = window.scrollY, vh = window.innerHeight;
-    scenes.forEach(function (sc) {
-      if (!sc.shown && y >= sc.start - vh * 0.8) { // il blocco si apre quando la scena sta per entrare
+    scenes.forEach(function (sc, i) {
+      // il blocco si apre quando la scena sta per entrare; dopo la prima scena (che sfuma) quando comincia la dissolvenza
+      var prev = scenes[i - 1];
+      var revealAt = prev && prev.fade ? prev.start + prev.runway - vh * 0.1 : sc.start - vh * 0.8;
+      if (!sc.shown && y >= revealAt) {
         sc.shown = true;
         sc.panels.forEach(function (el) { el.classList.add("is-in"); });
+      }
+      if (sc.fade) {
+        var f = progressAt(y, sc.start + sc.runway, sc.fadeLen);
+        if (Math.abs(f - sc.f) > 0.0004 || (f !== sc.f && (f === 0 || f === 1))) {
+          sc.f = f;
+          sc.el.style.setProperty("--f", f.toFixed(4));
+          sc.el.classList.toggle("is-gone", f > 0.999);
+        }
       }
       var p = progressAt(y, sc.start, sc.runway);
       if (Math.abs(p - sc.p) > 0.0004 || (p !== sc.p && (p === 0 || p === 1))) {

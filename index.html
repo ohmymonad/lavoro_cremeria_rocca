@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=settle1">
+  <link rel="stylesheet" href="css/style.css?v=fade1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +64,7 @@
     <div class="deck">
 
       <!-- 1 -->
-      <section class="stage scene scene--odd hero" id="top" data-scene data-slot="hero">
+      <section class="stage scene scene--odd hero" id="top" data-scene data-fade-out data-slot="hero">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
           <h1 data-title>La ricerca dell’eccellenza</h1>
@@ -86,17 +86,17 @@
       </section>
       <div class="runway" aria-hidden="true"></div>
 
-      <div class="rope" aria-hidden="true"></div>
       <span class="anchor" id="prodotti"></span>
 
       <!-- 2 -->
-      <section class="stage scene scene--even" data-scene data-slot="gelato" aria-labelledby="h-gelato">
+      <section class="stage scene scene--even scene--reveal" data-scene data-slot="gelato" aria-labelledby="h-gelato">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
           <h2 id="h-gelato" data-title>Pronto da gustare</h2>
           <p class="stamp">I gusti cambiano in base al periodo</p>
         </div>
       </section>
+      <div class="fade-gap" aria-hidden="true"></div>
       <div class="runway" aria-hidden="true"></div>
 
       <!-- 3 -->
@@ -260,6 +260,6 @@
     </defs>
   </svg>
 
-  <script src="js/main.js?v=settle1" defer></script>
+  <script src="js/main.js?v=fade1" defer></script>
 </body>
 </html>
