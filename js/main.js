@@ -26,7 +26,14 @@
    * l'animazione e' speculare (tornando indietro ripercorre esattamente gli stessi valori) e
    * scorrere in piu' piccoli scatti o in uno solo e' indifferente. Le proprieta' guidate da --p
    * non hanno transition ne' animation a tempo (vedi css/style.css, sezione "Scene").
-   * Qui si scrive solo --p sulla scena; titolo e sfondo lo leggono in CSS. */
+   * Qui si scrive solo --p sulla scena; titolo e sfondo lo leggono in CSS.
+   *
+   * PUNTI DI RIPOSO: lo scorrimento e' libero dentro una corsa (p tra 0 e 1: e' lo scorrimento che
+   * muove i titoli). Il tratto in cui una scena ne copre un'altra, da fine corsa (p = 1) all'inizio
+   * della corsa successiva, e' solo transito: se lo scorrimento si ferma li', la pagina si assesta
+   * sul piu' vicino dei due estremi (restPoint / settle). L'assestamento e' un vero
+   * window.scrollTo: cambia scrollY, quindi --progress, --p e ogni altra animazione seguono lo
+   * stato visivo con corrispondenza 1:1 (nessuno spostamento solo grafico). */
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function progressAt(y, start, runway) {
     return runway > 0 ? clamp01((y - start) / runway) : 0;
@@ -100,9 +107,31 @@
       var max = document.documentElement.scrollHeight - window.innerHeight;
       root.style.setProperty("--progress", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
       frame();
+      scheduleSettle();
       ticking = false;
     });
   }
+  // restPoint: nel tratto di transito fra due scene restituisce l'estremo piu' vicino, altrimenti null
+  function restPoint(y) {
+    for (var i = 0; i < scenes.length - 1; i++) {
+      var a = scenes[i].start + scenes[i].runway; // fine corsa della scena i (p = 1)
+      var b = scenes[i + 1].start;                 // inizio corsa della scena i+1 (p = 0)
+      if (y > a + 1 && y < b - 1) return (y - a <= b - y) ? a : b;
+    }
+    return null;
+  }
+  var settleTimer = 0, touching = false;
+  function settle() {
+    if (touching) { settleTimer = setTimeout(settle, 120); return; } // mai mentre il dito e' appoggiato
+    var y = window.scrollY, target = restPoint(y);
+    if (target === null || Math.abs(target - y) < 1.5) return;
+    window.scrollTo({ top: target, behavior: reduced ? "auto" : "smooth" });
+  }
+  function scheduleSettle() { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); }
+  window.addEventListener("touchstart", function () { touching = true; }, { passive: true });
+  window.addEventListener("touchend", function () { touching = false; scheduleSettle(); }, { passive: true });
+  window.addEventListener("touchcancel", function () { touching = false; scheduleSettle(); }, { passive: true });
+
   function remeasure() { measure(); frame(); }
   window.addEventListener("resize", remeasure, { passive: true });
   window.addEventListener("load", remeasure);
