@@ -13,7 +13,7 @@ colors:
 typography:
   display:
     fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
-    fontSize: "clamp(3rem, 15vw, 6rem)"
+    fontSize: "clamp(2.8rem, 13vw, 5.8rem)"
     fontWeight: 500
     lineHeight: 1.04
     letterSpacing: "-0.02em"
@@ -64,7 +64,6 @@ spacing:
   twine: "6px"
   bar: "68px"
   gutter: "clamp(18px, 5vw, 40px)"
-  section: "clamp(56px, 12vw, 120px)"
 components:
   button-primary:
     backgroundColor: "{colors.green}"
@@ -131,7 +130,7 @@ A single light green on white with warm cocoa ink; no secondary hue.
 - **Paper White** (`{colors.paper-white}`): the page, every section, the quick-action bar (96% opacity). The header is not a bar at all: it has no background, blur or border.
 - **Cocoa Ink** (`{colors.cocoa-ink}`): headings, body, outlined buttons, the rule above each review.
 - **Soft Cocoa** (`{colors.cocoa-soft}`): supporting paragraphs, address line, review source, footer.
-- **Hairline** (`{colors.hairline}`): 1px borders on the bars, menu items, footer. A cocoa tint, never grey.
+- **Hairline** (`{colors.hairline}`): 1px borders on the quick-action bar, menu popover and items, footer. A cocoa tint, never grey.
 
 ### Named Rules
 **The One Green Rule.** Green is the only hue. It marks the way (twine), the action (button) and the label (stamp); it is never a heading colour and never washes a whole section. Light greens carry fills and stripes, the deep green carries anything read as text or thin line on white.
@@ -146,11 +145,11 @@ A single light green on white with warm cocoa ink; no secondary hue.
 **Character:** Bodoni Moda is an elegant, high-contrast didone, set at medium weight (500) with tight tracking; Hanken is plain and readable. The serif speaks in headlines, quotes and the address; the sans explains and does every functional job.
 
 ### Hierarchy
-- **Display** (500, clamp(3rem, 15vw, 6rem), 1.04, -0.02em): section sheet titles (Pronto da gustare, Coppe, Mono porzione, Torte). The hero h1 is clamp(2.6rem, 12.2vw, 5.8rem). Optical size is fixed by hand: `opsz` 6, the minimum, at every size (automatic optical sizing is off).
-- **Headline** (500, clamp(2.4rem, 11vw, 4.8rem), 1.04, -0.02em): Recensioni and Dove ci trovi; the Orari pair uses clamp(2.1rem, 9vw, 3.4rem). Same opsz as Display.
+- **Display** (500, clamp(2.8rem, 13vw, 5.8rem), 1.04, -0.02em): the hero h1 and the scene titles (Pronto da gustare, Coppe, Mono porzione, Torte, Orari). The long ordering title ("Fresco in ogni momento della giornata") is clamp(2.2rem, 9.5vw, 4.2rem), or clamp(2rem, 8vw, 3.4rem) on viewports up to 720px tall. Optical size is fixed by hand: `opsz` 6, the minimum, at every size (automatic optical sizing is off).
+- **Headline** (500, clamp(2.4rem, 11vw, 4.8rem), 1.04, -0.02em): Recensioni and Dove ci trovi. Same opsz as Display.
 - **Title** (Bodoni Moda 500, 1.5rem, 1.3, -0.01em, `opsz` 6): review quotes.
 - **Address** (Bodoni Moda 500, clamp(1.6rem, 7vw, 2.6rem), 1.15, -0.01em, `opsz` 6): the address in Dove ci trovi.
-- **Body** (Hanken 400, 1.0625rem, 1.55; 1.125rem from 760px): paragraphs in Soft Cocoa, capped at 34ch to 40ch.
+- **Body** (Hanken 400, 1.0625rem, 1.55; 1.125rem from 760px): paragraphs in Soft Cocoa, capped at 36ch.
 - **Button / nav / menu** (Hanken 700, 1rem, 0.01em; header buttons 0.95rem, menu rows 1.05rem; desktop nav links 600): all functional text.
 - **Label** (Hanken 800, 0.8rem, 0.1em tracking, uppercase): stamps only. Review source is Hanken 700, 0.9rem, 0.08em, uppercase.
 
@@ -160,7 +159,7 @@ A single light green on white with warm cocoa ink; no secondary hue.
 
 ## Layout
 
-Mobile-first, designed at 390px. A fixed 6px twine column sits at the left edge; every content block pads left by twine width plus gutter (clamp(18px, 5vw, 40px)), so type never touches the twine. From 1100px hero and sheets use a 56px side padding. Sections breathe with clamp(56px, 12vw, 120px) vertical padding.
+Mobile-first, designed at 390px. A fixed 6px twine column sits at the left edge; every content block pads left by twine width plus gutter (clamp(18px, 5vw, 40px)), so type never touches the twine. From 1100px every scene uses a 56px side padding. Scenes pad 92px at the top (the 68px header zone plus 24px) and 72px at the bottom: 96px from 760px wide, 40px on narrower viewports up to 720px tall, always 108px when the scene has media.
 
 The page is a deck of nine full-screen scenes (height var(--vh): 100dvh with a 100vh fallback), each pinned with position sticky and followed by a 60vh runway spacer. Odd scenes (hero, Coppe, Torte, ordering, Dove ci trovi) align left; even scenes (Pronto da gustare, Mono porzione, Orari, Recensioni) align right and mirror text. Content is vertically centred (bottom-aligned when the scene has media). Orari and ordering are separate scenes. Content width is capped at 560px. Reviews are a horizontal scroll-snap row on phones (78vw columns, max 300px) and four equal columns from 760px. Below 560px, action buttons stretch full width. Tap targets are 44px or taller.
 
@@ -179,7 +178,7 @@ Depth is paper-stacking, not floating. The page itself is flat white. Sheets are
 
 ## Shapes
 
-Sharp-ish and practical. Buttons and menu toggle have 10px corners; stamps 5px; sheets 22px on the top corners only. Everything else is rectangular and ruled: 1px hairlines for bars and menu items, 2px cocoa rule above each review, 2px borders on outline buttons and stamps. Stamps are tilted -2.5deg. The twine and rope use a repeating green-white diagonal stripe at -58deg (4px bands on the twine, 5px on the rope, 10px tall).
+Sharp-ish and practical. Buttons and menu toggle have 10px corners; stamps 5px; sheets 22px on the top corners only. Everything else is rectangular and ruled: 1px hairlines for the quick-action bar and menu items, 2px cocoa rule above each review, 2px borders on outline buttons and stamps. Stamps are tilted -2.5deg. The twine and rope use a repeating green-white diagonal stripe at -58deg (4px bands on the twine, 5px on the rope, 10px tall).
 
 ## Components
 
@@ -190,7 +189,7 @@ Sharp-ish and practical. Buttons and menu toggle have 10px corners; stamps 5px; 
 - **Icon:** 52px square (48px in the dock), used for the phone action.
 
 ### Header bar
-Completely transparent fixed header: no background, no blur, no border. The logo sits in the centre; on phones and tablets (below 1000px) a "Menu" outline button is on the right; from 1000px the four section links sit on the left and an outlined "Ordina a casa" button on the right. A soft white glow (text-shadow and drop-shadow, not a fill) keeps logo and controls legible over any content. It is hidden at rest and wakes on movement (scroll, wheel, touch, pointer, keyboard): it fades in with a 10px drop, stays 1 second after the last movement, then dissolves again; it stays while hovered, focused or while the phone menu is open, and is always visible without JavaScript. Only opacity and transform animate, and under reduced motion it only fades. Logo on the left, section links and an outlined "Ordina a casa" button from 760px; below that a "Menu" outline button opens a hairline-bordered popover with 52px rows and a green order row.
+Completely transparent fixed header: no background, no blur, no border. The logo sits in the centre; on phones and tablets (below 1000px) a "Menu" outline button is on the right; from 1000px the four section links sit on the left and an outlined "Ordina a casa" button on the right. A soft white glow (text-shadow and drop-shadow, not a fill) keeps logo and controls legible over any content. It is hidden at rest and wakes on movement (scroll, wheel, touch, pointer, keyboard): it fades in with a 10px drop, stays 1 second after the last movement, then dissolves again; it stays while hovered, focused or while the phone menu is open, and is always visible without JavaScript. Only opacity and transform animate, and under reduced motion it only fades. The "Menu" button opens a hairline-bordered popover with 52px rows and a green order row.
 
 ### Quick-action bar
 Fixed bottom white bar (96% opacity, hairline above) with a green primary map button and an icon phone button. Slides up after the hero is seen and leaves when the Dove ci trovi section appears.
@@ -199,7 +198,7 @@ Fixed bottom white bar (96% opacity, hairline above) with a green primary map bu
 Small uppercase Hanken 800 label (0.8rem, 0.1em) in Stamp Green with a 2px border, 5px corners, tilted -2.5deg. Carries a real fact ("I gusti cambiano in base al periodo", "Per ogni occasione"). White on media backgrounds.
 
 ### Twine and rope (signature)
-A fixed left-edge twine whose green-white fill grows with scroll progress (minimum 88px, so it shows at scroll 0). Rope is a 10px full-width stripe separating hero, orari and reviews, and dove.
+A fixed left-edge twine whose green-white fill grows with scroll progress (minimum 88px, so it shows at scroll 0). Rope is a 10px full-width stripe in two places only: before Recensioni and before Dove ci trovi.
 
 ### Review column
 A top 2px cocoa rule, five Stamp Green stars, a Bodoni Moda quote (500, 1.5rem) and an uppercase source line, all on white. No box, no fill.

@@ -9,10 +9,14 @@ Qui vanno le foto e i video del sito.
   "coppe":    { "video": "coppe.mp4",    "image": "coppe.jpg" },
   "mono":     { "image": "mono.jpg" },
   "torte":    { "image": "torte.jpg" },
-  "casa":     { "image": "casa.jpg" }
+  "orari":    { "image": "orari.jpg" },
+  "casa":     { "image": "casa.jpg" },
+  "recensioni": { "image": "recensioni.jpg" },
+  "dove":     { "image": "dove.jpg" }
 }
 
-Gli spazi sono: hero (primo schermo), gelato, coppe, mono (mono porzione), torte, casa (ordina a casa).
+Gli spazi sono: hero (primo schermo), gelato, coppe, mono (mono porzione), torte, orari,
+casa (ordina a casa), recensioni, dove (dove ci trovi).
 Il video e' facoltativo: parte solo se la persona non ha il risparmio dati e non ha chiesto meno animazioni;
 la foto ("image") e' il fallback e il poster. Consigliato: video 1080x1920 verticale (mobile first), MP4 H.264,
 senza audio, sotto 4 MB, 6-12 secondi in loop. Foto 1600 px sul lato lungo, JPG.

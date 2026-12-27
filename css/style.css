@@ -332,7 +332,7 @@ p { margin: 0; text-wrap: pretty; }
   .scene__panel { gap: 10px; }
   .scene--dove .scene__panel { gap: 12px; }
   .btn { min-height: 46px; }
-  .dove__links a { min-height: 40px; }
+  .dove__links a { min-height: 44px; }
   .scene .title--long { font-size: clamp(2rem, 8vw, 3.4rem); }
 }
 

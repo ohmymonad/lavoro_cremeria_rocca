@@ -2,3 +2,4 @@
 .impeccable/hook.cache.json
 .impeccable/build/
 .impeccable/mocks/
+.claude/worktrees/
