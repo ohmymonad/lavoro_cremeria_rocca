@@ -17,28 +17,28 @@ typography:
     fontWeight: 500
     lineHeight: 1.04
     letterSpacing: "-0.02em"
-    fontVariation: "'opsz' 10 (phones), 'opsz' 26 (from 760px)"
+    fontVariation: "'opsz' 6"
   headline:
     fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
     fontSize: "clamp(2.4rem, 11vw, 4.8rem)"
     fontWeight: 500
     lineHeight: 1.04
     letterSpacing: "-0.02em"
-    fontVariation: "'opsz' 10 (phones), 'opsz' 26 (from 760px)"
+    fontVariation: "'opsz' 6"
   title:
     fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
     fontSize: "1.5rem"
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "-0.01em"
-    fontVariation: "'opsz' 14"
+    fontVariation: "'opsz' 6"
   address:
     fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
     fontSize: "clamp(1.6rem, 7vw, 2.6rem)"
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-0.01em"
-    fontVariation: "'opsz' 20"
+    fontVariation: "'opsz' 6"
   body:
     fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "1.0625rem"
@@ -146,17 +146,17 @@ A single light green on white with warm cocoa ink; no secondary hue.
 **Character:** Bodoni Moda is an elegant, high-contrast didone, set at medium weight (500) with tight tracking; Hanken is plain and readable. The serif speaks in headlines, quotes and the address; the sans explains and does every functional job.
 
 ### Hierarchy
-- **Display** (500, clamp(3rem, 15vw, 6rem), 1.04, -0.02em): section sheet titles (Pronto da gustare, Coppe, Mono porzione, Torte). The hero h1 is clamp(2.6rem, 12.2vw, 5.8rem). Optical size is fixed by hand: `opsz` 10 on phones, `opsz` 26 from 760px (automatic optical sizing is off).
+- **Display** (500, clamp(3rem, 15vw, 6rem), 1.04, -0.02em): section sheet titles (Pronto da gustare, Coppe, Mono porzione, Torte). The hero h1 is clamp(2.6rem, 12.2vw, 5.8rem). Optical size is fixed by hand: `opsz` 6, the minimum, at every size (automatic optical sizing is off).
 - **Headline** (500, clamp(2.4rem, 11vw, 4.8rem), 1.04, -0.02em): Recensioni and Dove ci trovi; the Orari pair uses clamp(2.1rem, 9vw, 3.4rem). Same opsz as Display.
-- **Title** (Bodoni Moda 500, 1.5rem, 1.3, -0.01em, `opsz` 14): review quotes.
-- **Address** (Bodoni Moda 500, clamp(1.6rem, 7vw, 2.6rem), 1.15, -0.01em, `opsz` 20): the address in Dove ci trovi.
+- **Title** (Bodoni Moda 500, 1.5rem, 1.3, -0.01em, `opsz` 6): review quotes.
+- **Address** (Bodoni Moda 500, clamp(1.6rem, 7vw, 2.6rem), 1.15, -0.01em, `opsz` 6): the address in Dove ci trovi.
 - **Body** (Hanken 400, 1.0625rem, 1.55; 1.125rem from 760px): paragraphs in Soft Cocoa, capped at 34ch to 40ch.
 - **Button / nav / menu** (Hanken 700, 1rem, 0.01em; header buttons 0.95rem, menu rows 1.05rem; desktop nav links 600): all functional text.
 - **Label** (Hanken 800, 0.8rem, 0.1em tracking, uppercase): stamps only. Review source is Hanken 700, 0.9rem, 0.08em, uppercase.
 
 ### Named Rules
 **The Two-Voice Rule.** Bodoni Moda for headlines, review quotes and the address only; Hanken Grotesk for everything functional (buttons, nav, menu, stamps, paragraphs, links, footer). Do not swap them.
-**The Low Optical Size Rule.** Keep Bodoni Moda `opsz` low (10 on phones, 26 from 760px; 14 and 20 for quote and address). A higher optical size thins the hairlines until they vanish (the bar of the "e" disappears). This was tested; do not raise it.
+**The Low Optical Size Rule.** Keep Bodoni Moda `opsz` at its minimum, 6, for headlines, quotes and the address, at every size and viewport. A higher optical size thins the hairlines until they vanish (the bar of the "e" disappears). This was tested; do not raise it.
 
 ## Layout
 

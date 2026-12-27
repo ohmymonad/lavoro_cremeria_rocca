@@ -128,7 +128,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Sheet titles and hero headline, Bodoni Moda 500, tight and refined; opsz 10 on phones, 26 from 760px."
+        "purpose": "Sheet titles and hero headline, Bodoni Moda 500, tight and refined; opsz 6 (the minimum) at every size."
       },
       "headline": {
         "displayName": "Headline",
@@ -136,11 +136,11 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Review quotes, Bodoni Moda 500 at opsz 14."
+        "purpose": "Review quotes, Bodoni Moda 500 at opsz 6."
       },
       "address": {
         "displayName": "Address",
-        "purpose": "Address in Dove ci trovi, Bodoni Moda 500 at opsz 20."
+        "purpose": "Address in Dove ci trovi, Bodoni Moda 500 at opsz 6."
       },
       "body": {
         "displayName": "Body",
@@ -307,7 +307,7 @@
       },
       {
         "name": "The Low Optical Size Rule",
-        "body": "Keep Bodoni Moda `opsz` low (10 on phones, 26 from 760px; 14 and 20 for quote and address). A higher optical size thins the hairlines until they vanish (the bar of the \"e\" disappears). This was tested; do not raise it.",
+        "body": "Keep Bodoni Moda `opsz` at its minimum, 6, for headlines, quotes and the address, at every size and viewport. A higher optical size thins the hairlines until they vanish (the bar of the \"e\" disappears). This was tested; do not raise it.",
         "section": "typography"
       },
       {
