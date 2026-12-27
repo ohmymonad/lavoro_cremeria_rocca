@@ -30,7 +30,7 @@ The online ordering flow lives on a separate site, https://cremeriadellarocca.co
 
 ## Capabilities and Constraints
 
-- Sections that exist today: hero, product categories (Coppe, Solo materie prime selezionate, Mono porzione, Torte), home-delivery/order block, customer reviews, where to find us, social links.
+- Sections that exist today (nine full-screen scenes): hero, four product categories (Pronto da gustare, Coppe, Mono porzione, Torte), Orari, home-delivery/order block, customer reviews, where to find us (with social links).
 - Contact (from the current site, verbatim): Piazza I Maggio, 8, 48022 Lugo RA; info@cremeriadellarocca.it; 0545 1920146; 349 8477655. Social: facebook.com/cremeriadellaroccalugo, instagram.com/cremeriadellaroccalugo.
 - Opening hours are NOT published on the current site and are undecided: the page must reserve a place for them without inventing times.
 - No prices or product list on the current site (the menu lives on the external ordering site). None to be invented.
@@ -44,6 +44,7 @@ The online ordering flow lives on a separate site, https://cremeriadellarocca.co
 - Apart from the logo, the user gave full freedom over visual identity.
 - Requested direction (binding): much more modern, mobile-first, more animation (even light) and cinematic/scenic effects, with transparent panels over future photo/video backgrounds for clean, striking effects.
 - Style (binding, added 2026-12-27): highly refined and elegant. Headlines use a high-contrast Italian didone serif (Bodoni Moda) set large; everything functional (buttons, labels, navigation, body) stays in a clean humanist sans (Hanken Grotesk). Generous white space, thin rules, calm motion, one accent colour (light green). No playful or cartoonish type, no decorative flourishes without a job.
+- Scroll choreography (binding, added 2026-12-28): every section is a full-screen scene that stays pinned for a fixed stretch of scroll (the "runway", 60vh). Over that stretch the big title rises and shrinks to a fixed corner (top-left in odd-numbered scenes, top-right in even-numbered ones) while the background photo or video goes from 50% to 100% opacity; when it completes, the next section scrolls in. The animation is a pure function of the single linear scroll depth (window.scrollY), never of the size, speed or count of individual scroll events: it is mirrored (scrolling back retraces it exactly) and identical however the user scrolls. The function is documented in js/main.js (progressAt). Vertical scroll-snapping is not used, so it cannot fight this rule. The first iteration deliberately ignores title/background contrast.
 
 ## Evidence on Hand
 
@@ -57,6 +58,7 @@ Four real review excerpts on the current site: Facebook "Il migliore a Lugo e in
 4. Only real facts: unknown things stay marked as unknown.
 5. Fast on mid-range phones over mobile data: video is optional, lazy, and has a still fallback.
 6. Refinement is the style: elegant type, restraint, space and precision. When in doubt remove, enlarge the margin, or lighten the touch rather than add.
+7. Scroll depth is the only clock: motion tied to scrolling reads one value (the linear scroll position) and nothing else, so it is mirrored and repeatable.
 
 ## Accessibility & Inclusion
 

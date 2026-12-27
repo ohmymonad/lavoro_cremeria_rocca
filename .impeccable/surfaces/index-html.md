@@ -21,6 +21,8 @@ STORY: The visitor understands in one screen that this is the artisanal gelateri
 
 FIRST VIEWPORT (390x844 first): fully transparent header (logo centred, Menu right on phones) that appears only on movement for one second and fades out at rest; the headline "La ricerca dell’eccellenza" set very large directly on white, then the address line, the red "Vieni a trovarci" button and the outlined "Chiama" button; green-white twine visible on the left edge from scroll 0; quick-action bar appears after the hero.
 
+SCROLL (user request 2026-12-28): nine full-screen scenes, each pinned for a 60vh runway. During the runway the big title rises and shrinks to a fixed corner (top-left odd scenes, top-right even scenes) while the background media goes 50% -> 100% opacity; after it completes the next scene scrolls in. Progress is a pure function of window.scrollY only (js/main.js progressAt), so it is mirrored and independent of scroll event size. No vertical scroll-snap. Contrast between title and background is deliberately deferred.
+
 FORM: Own list position 1 world revised by the user to white-on-white typography with twine and stamps (originally pick card "Carta da pasticceria"). seed:d7b8817046c72656
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

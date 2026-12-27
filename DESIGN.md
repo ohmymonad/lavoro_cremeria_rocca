@@ -162,7 +162,7 @@ A single light green on white with warm cocoa ink; no secondary hue.
 
 Mobile-first, designed at 390px. A fixed 6px twine column sits at the left edge; every content block pads left by twine width plus gutter (clamp(18px, 5vw, 40px)), so type never touches the twine. From 1100px hero and sheets use a 56px side padding. Sections breathe with clamp(56px, 12vw, 120px) vertical padding.
 
-The hero fills 100vh with type vertically centred (bottom-aligned when it has media). Four sheets form the product stack, each min 52svh, alternating left and right alignment, content width capped at 520px. Orari and ordering sit in a two-column grid from 760px (1fr to 1.2fr, max 1100px). Reviews are a horizontal scroll-snap row on phones (78vw columns, max 300px) and four equal columns from 760px. Below 560px, action buttons stretch full width. Tap targets are 44px or taller.
+The page is a deck of nine full-screen scenes (height var(--vh): 100dvh with a 100vh fallback), each pinned with position sticky and followed by a 60vh runway spacer. Odd scenes (hero, Coppe, Torte, ordering, Dove ci trovi) align left; even scenes (Pronto da gustare, Mono porzione, Orari, Recensioni) align right and mirror text. Content is vertically centred (bottom-aligned when the scene has media). Orari and ordering are separate scenes. Content width is capped at 560px. Reviews are a horizontal scroll-snap row on phones (78vw columns, max 300px) and four equal columns from 760px. Below 560px, action buttons stretch full width. Tap targets are 44px or taller.
 
 ## Elevation & Depth
 
@@ -205,10 +205,14 @@ A fixed left-edge twine whose green-white fill grows with scroll progress (minim
 A top 2px cocoa rule, five Stamp Green stars, a Bodoni Moda quote (500, 1.5rem) and an uppercase source line, all on white. No box, no fill.
 
 ### Media stage
-Every section may take a full-bleed photo or video behind its content. With media present, a gradient (rgba(20,12,8) 0.78 at the bottom, 0.2 at 65%, 0.35 at the top) lies over it, the section turns text white, the hero and sheets bottom-align, and sheets grow to 100vh. Media fades in over 0.9s once loaded.
+Every scene may take a full-bleed photo or video behind its content, shown at 50% opacity on entry and at 100% once the scene's runway completes. With media present, a gradient (rgba(20,12,8) 0.78 at the bottom, 0.2 at 65%, 0.35 at the top) lies over it, the section turns text white, the scene bottom-aligns its content. Media fades in over 0.9s once loaded.
 
 ### Motion
-One authored moment: blocks unfold open by clip-path from the top with an 18px rise, 0.9s on `cubic-bezier(0.16, 1, 0.3, 1)` (hero 1s with a 0.25s delay), triggered on entering the viewport. Twine fill tracks scroll; sheets stack by sticky positioning. All reveal and transition motion is disabled under `prefers-reduced-motion: reduce`.
+Two things move, each with one rule.
+
+**Scroll scenes (scrubbed, no clock).** Each scene gets a progress `--p` from 0 to 1, written by js/main.js as `p = progressAt(scrollY, start, runway) = clamp((scrollY - start) / runway, 0, 1)`. `start` is where the scene pins and `runway` is the height of the spacer after it (60vh). `p` is a pure function of the single linear scroll depth: it holds no state and never reads time, velocity, the size or count of individual scroll events, or inertia. The animation is therefore mirrored (reverse scrolling retraces the same values) and independent of how the user scrolls. CSS reads `--p`: the title (`[data-title]`) translates and scales from its natural position to a fixed corner, top-left in odd scenes and top-right in even scenes (8px under the 68px header zone, scaled to a 26px type size on phones and 34px from 760px, transform-origin at the corner); the media layer's opacity is `0.5 + 0.5 * p`. Nothing driven by `--p` has a transition or animation. When `p` reaches 1 the next scene scrolls in. Geometry is measured on load, resize, font-ready and media-load, never during scrolling. Vertical scroll-snap is deliberately not used. Under `prefers-reduced-motion: reduce` the runways collapse to 0 and the titles stay put.
+
+**Block unfold (the only timed animation).** Blocks open by clip-path from the top with an 18px rise, 0.9s on `cubic-bezier(0.16, 1, 0.3, 1)` (hero 1s with a 0.25s delay), when their scene is about to enter (0.8 viewport heights before its pin). The clip-path is removed when it ends so the title can leave its panel. Twine fill tracks scroll; scenes overlap by sticky positioning.
 
 ## Do's and Don'ts
 

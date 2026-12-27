@@ -34,6 +34,7 @@
   --twine: 6px;
   --bar: 68px;
   --vh: 100vh;
+  --runway: 60vh; /* scorrimento per cui una scena resta ferma mentre il titolo sale */
 }
 @supports (height: 100dvh) { :root { --vh: 100dvh; } }
 
@@ -41,7 +42,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
   -webkit-text-size-adjust: 100%;
   background: var(--paper);
   scrollbar-color: var(--green-line) var(--paper);
@@ -124,7 +124,7 @@ p { margin: 0; text-wrap: pretty; }
   background: linear-gradient(to top, rgba(20, 12, 8, 0.78), rgba(20, 12, 8, 0.2) 65%, rgba(20, 12, 8, 0.35));
 }
 .stage:has(.stage__media.has-media) { color: #fff; }
-.stage:has(.stage__media.has-media) :is(.hero__where, .sheet__panel p:not(.stamp), .duo p) { color: rgba(255, 255, 255, 0.9); }
+.stage:has(.stage__media.has-media) :is(.hero__where, .scene__panel > p:not(.stamp)) { color: rgba(255, 255, 255, 0.9); }
 .stage:has(.stage__media.has-media) .stamp { color: #fff; }
 .stage:has(.stage__media.has-media) .btn--ghost { color: #fff; border-color: #fff; }
 .stage:has(.stage__media.has-media) .btn--ghost:hover { background: #fff; color: var(--ink); }
@@ -210,53 +210,64 @@ p { margin: 0; text-wrap: pretty; }
   rotate: -2.5deg; opacity: 0.94;
 }
 
-/* ---------- Primo schermo ---------- */
-.hero {
-  min-height: var(--vh);
-  display: grid; align-items: center;
-  padding: calc(var(--bar) + 28px) var(--pad) 40px calc(var(--twine) + var(--pad));
-}
-.hero:has(.stage__media.has-media) { align-items: end; }
-.hero__panel { max-width: 720px; display: grid; gap: 18px; }
-.hero h1 { font-size: clamp(2.6rem, 12.2vw, 5.8rem); }
-.hero__where { display: flex; align-items: center; gap: 0.5em; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); }
-.hero__where .i { color: var(--green-text); }
-.hero .actions { margin-top: 8px; }
+/* ---------- Scene ----------
+   Ogni sezione e' una scena alta quanto lo schermo, inchiodata (sticky) per una "corsa" di scorrimento
+   (.runway). In quella corsa il titolone sale e si rimpicciolisce fino al suo angolo fisso (in alto a
+   sinistra nelle scene dispari, in alto a destra nelle pari) e lo sfondo passa dal 50% al 100% di opacita'.
+   L'avanzamento --p (0..1) e' scritto da js/main.js ed e' una funzione pura della sola posizione di
+   scorrimento: nessuna transizione o animazione a tempo sulle proprieta' che dipendono da --p. */
+.deck { position: relative; }
+.anchor { display: block; height: 0; }
+.runway { height: var(--runway); }
 
-/* ---------- Fogli che si impilano ---------- */
-.stack { position: relative; }
-.sheet {
-  position: sticky; top: 0; min-height: var(--vh);
+.scene {
+  position: sticky; top: 0; height: var(--vh);
   display: grid; align-items: center;
   padding: calc(var(--bar) + 24px) var(--pad) 72px calc(var(--twine) + var(--pad));
   border-radius: 22px 22px 0 0;
   box-shadow: inset 0 1px 0 var(--line);
 }
-.sheet:has(.stage__media.has-media) { min-height: var(--vh); align-items: end; padding-bottom: 108px; }
-/* ombra interna sul bordo alto: il foglio sembra posato sopra il precedente */
-.sheet::before {
+.scene.hero { border-radius: 0; box-shadow: none; }
+.scene:has(.stage__media.has-media) { align-items: end; padding-bottom: 108px; }
+/* ombra interna sul bordo alto: la scena sembra posata sopra la precedente */
+.scene::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 44px; pointer-events: none;
   background: linear-gradient(to bottom, rgba(43, 31, 25, 0.14), transparent);
 }
-.sheet__panel { display: grid; gap: 16px; justify-items: start; max-width: 520px; }
-.sheet__panel h2 { font-size: clamp(3rem, 15vw, 6rem); }
-.sheet__panel p:not(.stamp) { color: var(--ink-soft); max-width: 34ch; }
-.sheet--right .sheet__panel { justify-self: end; }
+.scene.hero::before { display: none; }
 
-/* ---------- Orari e ordine ---------- */
-.duo { padding: clamp(56px, 12vw, 120px) var(--pad) clamp(56px, 12vw, 120px) calc(var(--twine) + var(--pad)); }
-.duo__grid { display: grid; gap: clamp(40px, 8vw, 64px); max-width: 1100px; margin: 0 auto; }
-.duo__grid > div { display: grid; gap: 16px; justify-items: start; align-content: start; }
-.duo h2 { font-size: clamp(2.1rem, 9vw, 3.4rem); }
-.duo p { color: var(--ink-soft); max-width: 40ch; }
+/* sfondo (foto o video): 50% all'ingresso, 100% a corsa completata */
+.scene .stage__media { opacity: calc(0.5 + 0.5 * var(--p, 0)); }
+
+.scene__panel { display: grid; gap: 16px; justify-items: start; width: 100%; max-width: 560px; justify-self: start; }
+.scene__panel > p:not(.stamp):not(.hero__where) { color: var(--ink-soft); max-width: 36ch; }
+.scene--even .scene__panel { justify-self: end; justify-items: end; text-align: right; }
+.scene--even .actions { justify-content: flex-end; }
+
+/* il titolone: fermo nella sua posizione naturale a p=0, nel suo angolo a p=1 */
+.scene [data-title] {
+  font-size: clamp(2.8rem, 13vw, 5.8rem);
+  transform-origin: var(--o, 0 0);
+  transform:
+    translate3d(calc(var(--tx, 0px) * var(--p, 0)), calc(var(--ty, 0px) * var(--p, 0)), 0)
+    scale(calc(1 + (var(--s, 1) - 1) * var(--p, 0)));
+  will-change: transform;
+}
+.scene .title--long { font-size: clamp(2.2rem, 9.5vw, 4.2rem); }
+.scene--reviews [data-title], .scene--dove [data-title] { font-size: clamp(2.4rem, 11vw, 4.8rem); }
+
+/* ---------- Primo schermo ---------- */
+.hero__panel, .hero .scene__panel { max-width: 720px; gap: 18px; }
+.hero h1 { font-size: clamp(2.6rem, 12.2vw, 5.8rem); }
+.hero__where { display: flex; align-items: center; gap: 0.5em; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); }
+.hero__where .i { color: var(--green-text); }
+.hero .actions { margin-top: 8px; }
 
 /* ---------- Recensioni ---------- */
-.reviews { padding: clamp(56px, 12vw, 120px) 0 clamp(48px, 10vw, 100px) var(--twine); }
-.reviews h2, .dove h2 { font-size: clamp(2.4rem, 11vw, 4.8rem); }
-.reviews h2 { padding: 0 var(--pad); margin-bottom: 28px; max-width: 14ch; }
+.scene--reviews .scene__panel { max-width: none; }
 .reviews__list {
-  list-style: none; margin: 0; padding: 12px var(--pad) 28px;
-  display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad);
+  list-style: none; margin: 0 calc(-1 * var(--pad)) 0 0; padding: 12px var(--pad) 28px 0; width: calc(100% + var(--pad));
+  display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; text-align: left; justify-self: stretch;
   scrollbar-width: thin;
 }
 .slip {
@@ -269,7 +280,7 @@ p { margin: 0; text-wrap: pretty; }
 .slip__src { font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* ---------- Dove ci trovi ---------- */
-.dove { padding: clamp(56px, 12vw, 120px) var(--pad) clamp(64px, 12vw, 120px) calc(var(--twine) + var(--pad)); display: grid; gap: 26px; justify-items: start; }
+.scene--dove .scene__panel { gap: 22px; }
 .dove__addr { font: 500 clamp(1.6rem, 7vw, 2.6rem)/1.15 var(--display); font-variation-settings: "opsz" 6; font-style: normal; letter-spacing: -0.01em; }
 .dove__links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
 .dove__links a { display: inline-flex; align-items: center; gap: 0.6em; min-height: 48px; text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; }
@@ -292,33 +303,36 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Apertura dei blocchi (un solo momento d'autore) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal-panel { clip-path: inset(-12px -12px 100% -12px); }
-  .js .reveal-panel.is-in { animation: unfold 0.9s var(--ease) forwards; }
+  .js .reveal-panel:not(.is-in) { clip-path: inset(-12px -12px 100% -12px); }
+  .js .reveal-panel.is-in { animation: unfold 0.9s var(--ease) backwards; }
   @keyframes unfold {
     from { clip-path: inset(-12px -12px 100% -12px); transform: translateY(18px); }
     to   { clip-path: inset(-12px -12px -12px -12px); transform: translateY(0); }
   }
-  .js .hero .reveal-panel { animation: unfold 1s var(--ease) 0.25s forwards; }
+  .js .hero .reveal-panel.is-in { animation: unfold 1s var(--ease) 0.25s backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .runway { height: 0; }
   .btn, .top__order, .dock { transition: none; }
   .top, .js .top:not(.is-awake):not(:hover):not(:focus-within) { transition: opacity 0.2s ease; transform: none; }
 }
 
-/* ---------- Ogni sezione e' una schermata intera (altezza del dispositivo) ---------- */
-.hero, .sheet, .duo, .reviews, .dove { min-height: var(--vh); scroll-snap-align: start; }
-.foot { scroll-snap-align: end; }
-.duo, .reviews, .dove {
-  display: grid; align-content: center;
-  padding-top: calc(var(--bar) + 24px); padding-bottom: 72px;
+
+/* ---------- Schermi bassi: il contenuto resta dentro la schermata ---------- */
+@media (max-height: 720px) {
+  .scene { padding-bottom: 40px; }
+  .scene__panel { gap: 10px; }
+  .scene--dove .scene__panel { gap: 12px; }
+  .btn { min-height: 46px; }
+  .dove__links a { min-height: 40px; }
+  .scene .title--long { font-size: clamp(2rem, 8vw, 3.4rem); }
 }
-.dove { gap: 20px; }
 
 /* ---------- Telefoni: bottoni a tutta larghezza ---------- */
 @media (max-width: 559px) {
-  .hero .actions .btn, .dove .actions .btn { flex: 1 1 100%; }
-  .dove .actions { width: 100%; max-width: 420px; }
+  .hero .actions .btn, .scene--dove .actions .btn { flex: 1 1 100%; }
+  .scene--dove .actions { width: 100%; max-width: 420px; }
 }
 
 /* ---------- Schermi grandi ---------- */
@@ -326,9 +340,8 @@ p { margin: 0; text-wrap: pretty; }
   body { font-size: 1.125rem; }
   .top { padding: 0 24px; }
   .top__logo img { height: 28px; }
-  .sheet { padding-bottom: 96px; }
-  .duo__grid { grid-template-columns: 1fr 1.2fr; align-items: start; }
-  .reviews__list { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; gap: 32px; }
+  .scene { padding-bottom: 96px; }
+  .reviews__list { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; gap: 32px; margin-right: 0; width: 100%; padding-right: 0; }
   .slip { flex: none; }
   .dock { justify-content: flex-end; padding-right: 24px; }
   .dock .btn--primary { flex: none; }
@@ -341,5 +354,5 @@ p { margin: 0; text-wrap: pretty; }
   .top__menu, .menu { display: none; }
 }
 @media (min-width: 1100px) {
-  .hero, .sheet { padding-left: calc(var(--twine) + 56px); padding-right: 56px; }
+  .scene { padding-left: calc(var(--twine) + 56px); padding-right: 56px; }
 }
