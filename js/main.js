@@ -61,7 +61,7 @@
   /* ---------- Testata: compare col movimento, si dissolve a riposo ---------- */
   var topBar = document.querySelector(".top");
   if (topBar) {
-    var idleTimer = 0, IDLE_MS = 2200;
+    var idleTimer = 0, IDLE_MS = 1000;
     var sleepTop = function () {
       var menuOpen = menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
       if (menuOpen || topBar.matches(":hover") || topBar.matches(":focus-within")) { idleTimer = setTimeout(sleepTop, 800); return; }
