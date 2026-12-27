@@ -58,6 +58,31 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
   }
 
+  /* ---------- Testata: compare col movimento, si dissolve a riposo ---------- */
+  var topBar = document.querySelector(".top");
+  if (topBar) {
+    var idleTimer = 0, IDLE_MS = 2200;
+    var sleepTop = function () {
+      var menuOpen = menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
+      if (menuOpen || topBar.matches(":hover") || topBar.matches(":focus-within")) { idleTimer = setTimeout(sleepTop, 800); return; }
+      topBar.classList.remove("is-awake");
+    };
+    var wakeTop = function () {
+      topBar.classList.add("is-awake");
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(sleepTop, IDLE_MS);
+    };
+    var lastMove = 0;
+    var throttledWake = function () { var n = Date.now(); if (n - lastMove > 120) { lastMove = n; wakeTop(); } };
+    window.addEventListener("scroll", throttledWake, { passive: true });
+    window.addEventListener("wheel", throttledWake, { passive: true });
+    window.addEventListener("touchstart", wakeTop, { passive: true });
+    window.addEventListener("touchmove", throttledWake, { passive: true });
+    window.addEventListener("pointermove", throttledWake, { passive: true });
+    window.addEventListener("keydown", wakeTop);
+    wakeTop(); // si presenta all'apertura, poi si ritira
+  }
+
   /* ---------- Barra rapida: compare dopo il primo schermo ---------- */
   var dock = document.getElementById("dock");
   var hero = document.getElementById("top");

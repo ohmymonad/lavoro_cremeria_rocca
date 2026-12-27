@@ -128,7 +128,7 @@ A single light green on white with warm cocoa ink; no secondary hue.
 - **Stamp Green** (`{colors.green-text}`): green used as text or thin line on white: stamp borders and lettering, review stars, map-pin icons, focus ring. Much deeper than the fills to keep contrast on white.
 
 ### Neutral
-- **Paper White** (`{colors.paper-white}`): the page, every section, the header bar and the quick-action bar (the bars at 94% and 96% opacity).
+- **Paper White** (`{colors.paper-white}`): the page, every section, the quick-action bar (96% opacity). The header is not a solid bar: it is a translucent frosted veil (68% white, 16px blur).
 - **Cocoa Ink** (`{colors.cocoa-ink}`): headings, body, outlined buttons, the rule above each review.
 - **Soft Cocoa** (`{colors.cocoa-soft}`): supporting paragraphs, address line, review source, footer.
 - **Hairline** (`{colors.hairline}`): 1px borders on the bars, menu items, footer. A cocoa tint, never grey.
@@ -190,7 +190,7 @@ Sharp-ish and practical. Buttons and menu toggle have 10px corners; stamps 5px; 
 - **Icon:** 52px square (48px in the dock), used for the phone action.
 
 ### Header bar
-White fixed bar (94% opacity, 68px, hairline below). Logo on the left, section links and an outlined "Ordina a casa" button from 760px; below that a "Menu" outline button opens a hairline-bordered popover with 52px rows and a green order row.
+Translucent, frosted fixed header (68% white with a 16px backdrop blur, 68px tall, a faint hairline below; 94% white where backdrop-filter is unsupported). It is hidden at rest and wakes on movement (scroll, wheel, touch, pointer, keyboard): it fades in with a 10px drop, stays about 2.2 seconds after the last movement, then dissolves again; it stays while hovered, focused or while the phone menu is open, and is always visible without JavaScript. Only opacity and transform animate, and under reduced motion it only fades. Logo on the left, section links and an outlined "Ordina a casa" button from 760px; below that a "Menu" outline button opens a hairline-bordered popover with 52px rows and a green order row.
 
 ### Quick-action bar
 Fixed bottom white bar (96% opacity, hairline above) with a green primary map button and an icon phone button. Slides up after the hero is seen and leaves when the Dove ci trovi section appears.

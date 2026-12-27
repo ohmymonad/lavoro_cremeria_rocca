@@ -19,7 +19,7 @@ OWN-WORLD: Highly refined register (user request 2026-12-27): headlines in Bodon
 
 STORY: The visitor understands in one screen that this is the artisanal gelateria in Piazza I Maggio, Lugo; believes it from four real reviews and the product families; and taps "Vieni a trovarci" (map) or the phone, with order-at-home as the secondary path.
 
-FIRST VIEWPORT (390x844 first): white fixed header bar (logo left, Menu right); the headline "Gelato artigianale, solo materie prime selezionate." set very large directly on white, then the address line, the red "Vieni a trovarci" button and the outlined "Chiama" button; green-white twine visible on the left edge from scroll 0; quick-action bar appears after the hero.
+FIRST VIEWPORT (390x844 first): translucent frosted header (logo left, Menu right) that appears only on movement and fades out at rest; the headline "La ricerca dell’eccellenza" set very large directly on white, then the address line, the red "Vieni a trovarci" button and the outlined "Chiama" button; green-white twine visible on the left edge from scroll 0; quick-action bar appears after the hero.
 
 FORM: Own list position 1 world revised by the user to white-on-white typography with twine and stamps (originally pick card "Carta da pasticceria"). seed:d7b8817046c72656
 
