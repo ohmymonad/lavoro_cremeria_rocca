@@ -308,7 +308,23 @@ body:has(.scene--dove .has-media) .foot { color: rgba(255, 255, 255, 0.85); bord
 
 /* ---------- Primo schermo ---------- */
 .hero .scene__panel { max-width: 720px; }
-.hero .scene__sub { gap: 18px; }
+.hero .scene__sub { gap: 18px; padding-top: clamp(14px, 2.2vw, 28px); } /* spazio interno per le discendenti di "per" e "gelato" */
+/* due scritte che si alternano nello stesso posto: occupano la stessa cella, quindi sotto non si muove nulla.
+   Senza animazioni (movimento ridotto) si leggono entrambe, una sotto l'altra. */
+.swap span { display: block; }
+.swap span + span { margin-top: 0.22em; }
+@media (prefers-reduced-motion: no-preference) {
+  .swap { display: grid; align-items: end; }
+  .swap span { grid-area: 1 / 1; animation: swap 9s var(--ease) infinite both; }
+  .swap span + span { margin-top: 0; animation-delay: 4.5s; }
+  .is-gone .swap span { animation-play-state: paused; }
+  /* la prima esce del tutto (50%) prima che entri la seconda: mai due testi sovrapposti */
+  @keyframes swap {
+    0% { opacity: 0; transform: translateY(0.22em); filter: blur(8px); }
+    10%, 43% { opacity: 1; transform: none; filter: none; }
+    50%, 100% { opacity: 0; transform: translateY(-0.22em); filter: blur(8px); }
+  }
+}
 .hero__where { display: flex; align-items: center; gap: 0.5em; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); }
 .hero__where .i { color: var(--green-text); }
 .hero .actions { margin-top: 8px; }

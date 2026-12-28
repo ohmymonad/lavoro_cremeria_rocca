@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T15:58:23+00:00",
+  "generatedAt": "2026-12-28T16:04:08+00:00",
   "title": "Design System: Cremeria della Rocca",
   "extensions": {
     "colorMeta": {
@@ -232,6 +232,11 @@
         "name": "header-wake",
         "value": "opacity 0.45s ease, transform 0.55s from -10px; hides 1s after the last movement",
         "purpose": "Transparent header appears on movement only."
+      },
+      {
+        "name": "headline-swap",
+        "value": "9s loop, 4.5s per line; fade + 0.22em rise + 8px blur",
+        "purpose": "The two hero lines take turns in one place, never overlapping."
       }
     ],
     "breakpoints": [
