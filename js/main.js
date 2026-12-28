@@ -26,7 +26,7 @@
    * l'animazione e' speculare (tornando indietro ripercorre esattamente gli stessi valori) e
    * scorrere in piu' piccoli scatti o in uno solo e' indifferente. Le proprieta' guidate da --p
    * non hanno transition ne' animation a tempo (vedi css/style.css, sezione "Scene").
-   * Qui si scrive solo --p sulla scena; titolo, sottotitolo (opacita' 1 - p) e sfondo lo leggono in CSS.
+   * Qui si scrive solo --p sulla scena; titolo, sottotitolo (opacita' 1 - 2p, zero a meta' corsa) e sfondo lo leggono in CSS.
    *
    * DISSOLVENZA (solo la prima scena): nel transito fra la prima e la seconda scena la seconda non
    * scivola sopra: sta gia' ferma sotto e la prima sfuma. La prima scena non ha corsa (.runway--none):
@@ -110,12 +110,12 @@
       if (Math.abs(p - sc.p) > 0.0004 || (p !== sc.p && (p === 0 || p === 1))) {
         sc.p = p;
         sc.el.style.setProperty("--p", p.toFixed(4));
-        sc.el.classList.toggle("is-sub-gone", p > 0.5); // sottotitolo quasi svanito: non cliccabile
+        sc.el.classList.toggle("is-sub-gone", p > 0.25); // sottotitolo quasi svanito: non cliccabile
       }
     });
     if (dock && scenes.length) { // barra rapida: da meta' dissolvenza del primo schermo, sull'ultimo torna quando i contatti svaniscono
       var first = scenes[0], last = scenes[scenes.length - 1];
-      var contactsGone = last.runway > 0 && y > last.start + last.runway / 2;
+      var contactsGone = last.runway > 0 && y > last.start + last.runway / 4;
       dock.classList.toggle("is-on", y >= first.start + first.runway + first.fadeLen / 2 && (y < last.start - 1 || contactsGone));
     }
   }

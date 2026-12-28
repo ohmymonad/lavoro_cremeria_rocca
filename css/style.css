@@ -257,7 +257,7 @@ p { margin: 0; text-wrap: pretty; }
 /* spazio interno alla box: il timbro inclinato non tocca le discendenti del titolo */
 .scene__sub:has(> .stamp:first-child) { padding-top: 18px; }
 /* il sottotitolo svanisce mentre il titolo sale; mai nella prima scena, dove --p resta 0 */
-.scene__sub { opacity: calc(1 - var(--p, 0)); }
+.scene__sub { opacity: calc(1 - 2 * var(--p, 0)); } /* del tutto svanito a meta' corsa */
 .scene.is-sub-gone .scene__sub { pointer-events: none; }
 .scene__sub > p:not(.stamp):not(.hero__where) { color: var(--ink-soft); max-width: 36ch; }
 .scene--even .scene__panel { justify-self: end; text-align: right; }

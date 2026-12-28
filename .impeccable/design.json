@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T15:38:27+00:00",
+  "generatedAt": "2026-12-28T15:40:22+00:00",
   "title": "Design System: Cremeria della Rocca",
   "extensions": {
     "colorMeta": {
@@ -201,7 +201,7 @@
       {
         "name": "scene-progress",
         "value": "--p = clamp((scrollY - start) / runway, 0, 1), runway 60vh",
-        "purpose": "Scrubbed, no clock: title box moves and scales to its corner, subtitle box fades (1 - p), media opacity goes 0.5 to 1. Not used by the hero."
+        "purpose": "Scrubbed, no clock: title box moves and scales to its corner, subtitle box fades (1 - 2p, gone at half runway), media opacity goes 0.5 to 1. Not used by the hero."
       },
       {
         "name": "hero-fade",
