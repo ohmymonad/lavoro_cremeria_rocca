@@ -94,9 +94,9 @@
   function frame() {
     var y = window.scrollY, vh = window.innerHeight;
     scenes.forEach(function (sc, i) {
-      // il blocco si apre quando la scena sta per entrare; dopo la prima scena (che sfuma) quando comincia la dissolvenza
+      // il blocco si apre quando la scena sta per entrare; dopo la prima scena (che sfuma) a meta' dissolvenza
       var prev = scenes[i - 1];
-      var revealAt = prev && prev.fade ? prev.start + prev.runway + 1 : sc.start - vh * 0.8;
+      var revealAt = prev && prev.fade ? prev.start + prev.runway + prev.fadeLen / 2 : sc.start - vh * 0.8;
       if (!sc.shown && y >= revealAt) {
         sc.shown = true;
         sc.panels.forEach(function (el) { el.classList.add("is-in"); });
@@ -106,6 +106,7 @@
         if (Math.abs(f - sc.f) > 0.0004 || (f !== sc.f && (f === 0 || f === 1))) {
           sc.f = f;
           sc.el.style.setProperty("--f", f.toFixed(4));
+          if (scenes[i + 1]) scenes[i + 1].el.style.setProperty("--fin", f.toFixed(4));
           sc.el.classList.toggle("is-gone", f > 0.999);
         }
       }
@@ -116,6 +117,14 @@
         sc.el.classList.toggle("is-sub-gone", p > 0.25); // sottotitolo quasi svanito: non cliccabile
       }
     });
+    // testata bianca quando la scena sotto di lei ha una foto o un video
+    var under = null;
+    scenes.forEach(function (sc, i) {
+      var prev = scenes[i - 1];
+      var from = !prev ? 0 : prev.fade ? prev.start + prev.runway + prev.fadeLen / 2 : sc.start - 34;
+      if (y >= from) under = sc;
+    });
+    root.classList.toggle("on-media", !!(under && under.el.querySelector(".has-media")));
     if (dock && scenes.length) { // barra rapida: da meta' dissolvenza del primo schermo, non sull'ultimo
       var first = scenes[0], last = scenes[scenes.length - 1];
       root.classList.toggle("at-end", y >= last.start - 1);
@@ -212,48 +221,64 @@
   }
 
   /* ---------- Foto e video dell'utente (assets/media/manifest.json) ---------- */
-  function loadImage(stageMedia, file) {
-    var img = new Image();
-    img.alt = "";
-    img.decoding = "async";
-    img.onload = function () {
-      stageMedia.appendChild(img);
-      requestAnimationFrame(function () { img.classList.add("is-ready"); });
-      stageMedia.classList.add("has-media");
-      remeasure(); // il layout della scena cambia quando arriva il media
-    };
-    img.src = MEDIA_DIR + file;
-    return img;
+  // Voce del manifest: image (verticale), wide (orizzontale, facoltativa), video (facoltativo),
+  // pos / posWide (object-position per schermi verticali / orizzontali, facoltativi),
+  // split (sugli schermi orizzontali un media verticale occupa solo la parte destra e sfuma nel fondo).
+  function loadImage(shot, spec, eager) {
+    var pic = document.createElement("picture"), img = document.createElement("img");
+    if (spec.wide) {
+      var src = document.createElement("source");
+      src.media = "(min-aspect-ratio: 1/1)"; src.srcset = MEDIA_DIR + spec.wide;
+      pic.appendChild(src);
+    }
+    img.alt = ""; img.decoding = "async";
+    if (eager) img.fetchPriority = "high";
+    img.onload = function () { img.classList.add("is-ready"); };
+    img.onerror = function () { pic.remove(); };
+    pic.appendChild(img); shot.appendChild(pic);
+    img.src = MEDIA_DIR + spec.image;
   }
 
-  function attachVideo(stageMedia, file, poster) {
+  function attachVideo(shot, file) {
     var v = document.createElement("video");
-    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-    if (poster) v.poster = MEDIA_DIR + poster;
-    v.addEventListener("loadeddata", function () {
-      stageMedia.classList.add("has-media");
-      remeasure();
-      v.classList.add("is-ready");
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.addEventListener("playing", function () { v.classList.add("is-ready"); });
     v.addEventListener("error", function () { v.remove(); });
     v.src = MEDIA_DIR + file;
-    stageMedia.appendChild(v);
+    shot.appendChild(v);
     return v;
   }
 
   function mountSlot(stage, spec) {
     var holder = stage.querySelector(".stage__media");
-    if (!holder || !spec) return;
-    if (spec.image) loadImage(holder, spec.image);
-    if (spec.video && !reduced && !saveData && "IntersectionObserver" in window) {
-      var started = false, video;
-      new IntersectionObserver(function (entries) {
-        var on = entries[0].isIntersecting;
-        if (on && !started) { started = true; video = attachVideo(holder, spec.video, spec.image); video.load(); }
-        else if (video) { if (on) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else { video.pause(); } }
-      }, { threshold: 0.15 }).observe(stage);
+    if (!holder || !spec || !(spec.image || spec.video)) return;
+    var shot = document.createElement("div");
+    shot.className = "stage__shot" + (spec.split ? " stage__shot--split" : "");
+    if (spec.pos) shot.style.setProperty("--pos", spec.pos);
+    if (spec.posWide) shot.style.setProperty("--pos-wide", spec.posWide);
+    holder.appendChild(shot);
+    holder.classList.add("has-media"); // subito: il fondo scuro non aspetta la foto
+    var hasIO = "IntersectionObserver" in window;
+    if (spec.image) {
+      if (!hasIO || stage.classList.contains("hero")) loadImage(shot, spec, true);
+      else { // le altre foto si caricano poco prima di entrare
+        var near = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) { near.disconnect(); loadImage(shot, spec, false); }
+        }, { rootMargin: "150% 0px" });
+        near.observe(stage);
+      }
+    }
+    if (spec.video && !reduced && !saveData && hasIO) {
+      var video = null, visible = false;
+      var sync = function () { // una scena gia' sfumata (is-gone) resta nel viewport ma non si vede
+        if (visible && !stage.classList.contains("is-gone")) {
+          if (!video) video = attachVideo(shot, spec.video);
+          if (video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (video && !video.paused) video.pause();
+      };
+      new IntersectionObserver(function (entries) { visible = entries[entries.length - 1].isIntersecting; sync(); }, { threshold: 0.15 }).observe(stage);
+      new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ["class"] });
     }
   }
 
@@ -264,6 +289,7 @@
       document.querySelectorAll("[data-slot]").forEach(function (stage) {
         mountSlot(stage, manifest[stage.getAttribute("data-slot")]);
       });
+      remeasure(); // il layout delle scene cambia quando c'e' un media
     });
 
   window.addEventListener("scroll", onScroll, { passive: true });

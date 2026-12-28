@@ -19,6 +19,7 @@
   --paper: #ffffff;
   --ink: #2b1f19;
   --ink-soft: #5a463c;
+  --cocoa-night: #1b130f; /* fondo sotto foto e video */
   --line: rgba(43, 31, 25, 0.16);
   --green: #8fd6a6;       /* verdino chiaro: riempimenti, bottoni */
   --green-deep: #78c993;  /* hover / premuto */
@@ -114,23 +115,37 @@ p { margin: 0; text-wrap: pretty; }
 }
 .stage__media { position: absolute; inset: 0; z-index: -1; }
 
-.stage__media > img, .stage__media > video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+/* .stage__shot contiene foto o video: opacita' e scala seguono --p; la comparsa a caricamento finito e' sul figlio */
+.stage__shot { position: absolute; inset: 0; }
+.stage__shot img, .stage__shot video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
   opacity: 0; transition: opacity 0.9s ease;
 }
-.stage__media > .is-ready { opacity: 1; }
+.stage__shot .is-ready { opacity: 1; }
+@media (min-aspect-ratio: 1/1) {
+  .stage__shot img, .stage__shot video { object-position: var(--pos-wide, 50% 50%); }
+  .stage__shot--split { left: auto; width: 62%; -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+}
 
-/* Con un media dietro, il testo passa in bianco su una sfumatura scura sotto di esso */
+/* Con un media il fondo diventa cacao scuro: la foto parte in penombra e si accende mentre il titolo sale.
+   Il velo in basso si alleggerisce con --p (il sottotitolo sta svanendo), quello in alto cresce (arriva il titolo). */
+.stage:has(.has-media) { background: var(--cocoa-night); color: #fff; }
 .stage__media.has-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(20, 12, 8, 0.78), rgba(20, 12, 8, 0.2) 65%, rgba(20, 12, 8, 0.35));
+  background:
+    linear-gradient(to top, rgb(20 12 8 / calc(0.8 - 0.55 * var(--p, 0))), rgb(20 12 8 / calc(0.28 - 0.28 * var(--p, 0))) 50%, transparent 75%),
+    linear-gradient(to bottom, rgb(20 12 8 / calc(0.35 + 0.35 * var(--p, 0))), transparent 38%);
 }
-.stage:has(.stage__media.has-media) { color: #fff; }
-.stage:has(.stage__media.has-media) :is(.hero__where, .scene__sub > p:not(.stamp)) { color: rgba(255, 255, 255, 0.9); }
-.stage:has(.stage__media.has-media) .stamp { color: #fff; }
-.stage:has(.stage__media.has-media) .btn--ghost { color: #fff; border-color: #fff; }
-.stage:has(.stage__media.has-media) .btn--ghost:hover { background: #fff; color: var(--ink); }
-.stage:has(.stage__media.has-media) .hero__where .i { color: #fff; }
+.stage:has(.has-media) :is(.hero__where, .scene__sub > p:not(.stamp), .slip__src) { color: rgba(255, 255, 255, 0.92); }
+.stage:has(.has-media) :is(.stamp, .hero__where .i) { color: #fff; }
+.stage:has(.has-media) .btn--ghost { color: #fff; border-color: #fff; }
+.stage:has(.has-media) .btn--ghost:hover { background: #fff; color: var(--ink); }
+.stage:has(.has-media) .reviews__list { scrollbar-color: var(--green) transparent; }
+.on-media { scrollbar-color: var(--green-line) var(--cocoa-night); }
+.stage:has(.has-media) .stars { color: var(--green); }
+.stage:has(.has-media) .slip { border-top-color: rgba(255, 255, 255, 0.85); }
+.stage:has(.has-media) :focus-visible { outline-color: #fff; }
+body:has(.scene--dove .has-media) .foot { color: rgba(255, 255, 255, 0.85); border-top-color: rgba(255, 255, 255, 0.28); }
 
 /* Etichetta degli spazi, solo con ?slots nell'indirizzo */
 .show-slots .stage::after {
@@ -160,6 +175,12 @@ p { margin: 0; text-wrap: pretty; }
   transition: opacity 0.45s ease, transform 0.55s var(--ease), visibility 0s linear 0.55s;
 }
 .top__logo { display: block; padding: 10px 0; }
+/* sopra una foto: logo e comandi in bianco, alone scuro (classe scritta da js) */
+.on-media .top .top__logo img { mix-blend-mode: normal; filter: brightness(0) invert(1) drop-shadow(0 0 5px rgba(20, 12, 8, 0.55)); }
+.on-media .top :is(.top__nav a, .top__order, .top__menu) { color: #fff; border-color: #fff; text-shadow: 0 0 6px rgba(20, 12, 8, 0.6); }
+.on-media .top .top__nav a:hover { background: rgba(255, 255, 255, 0.14); }
+.on-media .top a.top__order:hover { background: #fff; color: var(--ink); text-shadow: none; }
+.on-media .top > :focus-visible, .on-media .top__nav :focus-visible { outline-color: #fff; }
 .top__logo img { height: 24px; width: auto; mix-blend-mode: multiply; }
 .top__nav { display: none; }
 .top__order {
@@ -237,10 +258,14 @@ p { margin: 0; text-wrap: pretty; }
 .scene.hero { border-radius: 0; box-shadow: none; }
 /* prima scena: non viene coperta, sfuma (--f 0..1, scritto da js) e la seconda sta ferma sotto */
 .scene[data-fade-out] { z-index: 5; opacity: calc(1 - var(--f, 0)); }
+/* i due testi non si sovrappongono: il primo e' svanito a meta' dissolvenza, il secondo compare da li' (--fin) */
+.scene[data-fade-out] .scene__panel { opacity: calc(1 - 2 * var(--f, 0)); }
+.scene--reveal .scene__panel { opacity: calc(2 * var(--fin, 1) - 1); }
 .scene.is-gone { visibility: hidden; pointer-events: none; }
 .scene--reveal { margin-top: calc(-1 * var(--vh)); border-radius: 0; box-shadow: none; }
 .scene--reveal::before { display: none; }
 .scene:has(.stage__media.has-media) { align-items: end; padding-bottom: 108px; }
+.scene.scene--dove:has(.stage__media.has-media) { padding-bottom: 92px; }
 /* ombra interna sul bordo alto: la scena sembra posata sopra la precedente */
 .scene::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 44px; pointer-events: none;
@@ -249,8 +274,9 @@ p { margin: 0; text-wrap: pretty; }
 .scene.hero::before { display: none; }
 
 /* sfondo (foto o video): 50% all'ingresso, 100% a corsa completata */
-.scene .stage__media { opacity: calc(0.5 + 0.5 * var(--p, 0)); }
-.scene:has(+ .runway--none) .stage__media { opacity: 1; }
+.scene .stage__shot { opacity: calc(0.5 + 0.5 * var(--p, 0)); transform: scale(calc(1.1 - 0.1 * var(--p, 0))); }
+.scene:has(+ .runway--none) .stage__shot { opacity: 1; transform: none; }
+.scene.scene--dove:has(+ .runway--none) .stage__shot { opacity: 0.6; } /* qui i contatti restano sempre sopra la foto */
 
 /* ogni scena: box titolo + box sottotitolo, entrambe flex e attaccate (nessun margine fra le due) */
 .scene__panel { display: flex; flex-direction: column; width: 100%; max-width: 560px; justify-self: start; }
@@ -341,6 +367,7 @@ p { margin: 0; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .runway { height: 0; }
+  .scene:not(.scene--dove) .stage__shot { opacity: 0.7; transform: none; }
   .btn, .top__order, .dock { transition: none; }
   .top, .js .top:not(.is-awake):not(:hover):not(:focus-within) { transition: opacity 0.2s ease; transform: none; }
 }
@@ -357,7 +384,10 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 /* molto bassi: il pie' di pagina ripete nome e indirizzo, lascia il posto ai contatti */
-@media (max-height: 660px) { .foot { display: none; } }
+@media (max-height: 660px) {
+  .foot { display: none; }
+  .scene.scene--dove:has(.stage__media.has-media) { padding-bottom: 28px; }
+}
 
 /* ---------- Telefoni: bottoni a tutta larghezza ---------- */
 @media (max-width: 559px) {
@@ -378,7 +408,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 @media (min-width: 1000px) {
   .top__nav { display: flex; gap: 4px; }
-  .top__nav a { padding: 12px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
+  .top__nav a { padding: 12px 8px; font-size: 0.95rem; white-space: nowrap; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
   .top__nav a:hover { background: rgba(43, 31, 25, 0.06); }
   .top__order { display: inline-flex; }
   .top__menu, .menu { display: none; }

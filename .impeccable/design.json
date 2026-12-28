@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T15:42:30+00:00",
+  "generatedAt": "2026-12-28T15:58:23+00:00",
   "title": "Design System: Cremeria della Rocca",
   "extensions": {
     "colorMeta": {
@@ -123,6 +123,21 @@
           "#d0e9da",
           "#ebf6f0"
         ]
+      },
+      "cocoa-night": {
+        "role": "neutral",
+        "displayName": "Cocoa Night",
+        "canonical": "#1b130f",
+        "tonalRamp": [
+          "#0a0705",
+          "#120c09",
+          "#1b130f",
+          "#2b1f19",
+          "#42332b",
+          "#5f4d43",
+          "#85736a",
+          "#aea19a"
+        ]
       }
     },
     "typographyMeta": {
@@ -201,12 +216,12 @@
       {
         "name": "scene-progress",
         "value": "--p = clamp((scrollY - start) / runway, 0, 1), runway 60vh",
-        "purpose": "Scrubbed, no clock: title box moves and scales to its corner, subtitle box fades (1 - 2p, gone at half runway), media opacity goes 0.5 to 1. Not used by the hero or by the last scene, where the page ends."
+        "purpose": "Scrubbed, no clock: title box moves and scales to its corner, subtitle box fades (1 - 2p, gone at half runway), photo opacity goes 0.5 to 1 and scale 1.1 to 1. Not used by the hero or by the last scene, where the page ends."
       },
       {
         "name": "hero-fade",
         "value": "opacity = 1 - f, f = scroll progress over one viewport height",
-        "purpose": "The hero title stays still; the hero only fades, from scroll 0, over the second scene, which stays still beneath it."
+        "purpose": "The hero title stays still; the hero only fades, from scroll 0, over the second scene, which stays still beneath it. Hero text is gone at f = 0.5, the second text appears from there."
       },
       {
         "name": "settle",

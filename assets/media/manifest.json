@@ -1,1 +1,11 @@
-{}
+{
+  "hero":       { "video": "hero.mp4", "image": "hero.webp", "pos": "45% 50%", "posWide": "50% 18%", "split": true },
+  "gelato":     { "image": "gelato.webp", "wide": "gelato-wide.webp", "pos": "60% 50%" },
+  "coppe":      { "image": "coppe.webp", "wide": "coppe-wide.webp", "pos": "32% 50%" },
+  "mono":       { "image": "mono.webp", "wide": "mono-wide.webp" },
+  "torte":      { "image": "torte.webp", "wide": "torte-wide.webp", "pos": "46% 50%" },
+  "orari":      { "image": "orari.webp", "wide": "orari-wide.webp", "pos": "92% 50%", "posWide": "50% 30%" },
+  "casa":       { "image": "casa.webp", "wide": "casa-wide.webp" },
+  "recensioni": { "image": "recensioni.webp", "wide": "recensioni-wide.webp" },
+  "dove":       { "image": "dove.webp", "wide": "dove-wide.webp", "pos": "72% 50%" }
+}

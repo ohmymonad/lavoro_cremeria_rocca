@@ -17,6 +17,10 @@ Qui vanno le foto e i video del sito.
 
 Gli spazi sono: hero (primo schermo), gelato, coppe, mono (mono porzione), torte, orari,
 casa (ordina a casa), recensioni, dove (dove ci trovi).
+Altre voci facoltative: "wide" (foto orizzontale per computer), "pos" e "posWide" (punto della foto da tenere
+in vista, es. "60% 50%", per schermi verticali e orizzontali), "split": true (sugli schermi orizzontali un video
+verticale sta solo a destra e sfuma nel fondo). Gli originali stanno in raw_assets/, fuori da git.
 Il video e' facoltativo: parte solo se la persona non ha il risparmio dati e non ha chiesto meno animazioni;
 la foto ("image") e' il fallback e il poster. Consigliato: video 1080x1920 verticale (mobile first), MP4 H.264,
-senza audio, sotto 4 MB, 6-12 secondi in loop. Foto 1600 px sul lato lungo, JPG.
+senza audio, sotto 4 MB, 6-12 secondi in loop. Foto WebP o JPG: verticale 1320x1760, orizzontale 2000x1250.
+Togliere sempre i dati nascosti (posizione GPS) prima di pubblicare.
