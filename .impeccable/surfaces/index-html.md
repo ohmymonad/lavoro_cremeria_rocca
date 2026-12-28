@@ -7,15 +7,15 @@ related_targets: []
 
 # Home page (index.html)
 
-Mode: Persuade. Visitor: a person in Lugo on a phone deciding where to get gelato or a cake. Action: come to the shop (map / call), secondary: order via cremeriadellarocca.company.site. Proof: four real reviews, real address and phones. Constraints: static HTML/CSS/JS, no build, hours unknown (reserved slot, never invented), no prices, media slots for user's future photos/videos, prefers-reduced-motion honored.
+Mode: Persuade. Visitor: a person in Lugo on a phone deciding where to get gelato or a cake. Action: come to the shop (map / call), secondary: order via cremeriadellarocca.company.site. Proof: four real reviews, real address and phones. Constraints: static HTML/CSS/JS, no build, hours unknown (reserved slot, never invented), no prices, the user's real photos and video in every scene, prefers-reduced-motion honored.
 
 Revision (user, 2026-12-23): the first build (blue sugar paper + translucent glassine cards) was rejected on design; the animation was explicitly approved and must be kept. Instruction: remove everything from cards and put it directly on a white background instead of the blue.
 
 ## Direction contract
 
-THESIS: A white page where type sits directly on the ground, tied together by baker's green-white twine and rubber-stamp labels. No cards, no panels, no tinted ground. It refuses the card-on-colour template and the pink gelateria default.
+THESIS: Nine full-screen photographs that light up as the words clear out of the way, type set straight on them, tied together by baker's green-white twine and rubber-stamp labels. No cards, no panels. Where a scene has no photo it falls back to the white page the user asked for on 2026-12-23. It refuses the card-on-colour template and the pink gelateria default.
 
-OWN-WORLD: Highly refined register (user request 2026-12-27): headlines in Bodoni Moda (didone serif, weight 500, optical size fixed at the minimum (opsz 6) so the hairlines, e.g. the bar of the e, stay visible even on ordinary screens), UI and body in Hanken Grotesk. White ground, cocoa-ink type (#2b1f19), one light green (#8fd6a6, deeper #1f7a47 for text) used for twine, the primary action and stamps. Both fonts self-hosted. Hairline rules (not boxes) separate things; reviews are ruled columns, not cards. Recognizable with the content removed: white page, green-white twine on the left edge, stamped labels, stacked sheets with a soft top shadow. Photos/videos, when supplied, become full-bleed section backgrounds under a dark gradient with white type.
+OWN-WORLD: Highly refined register (user request 2026-12-27): headlines in Bodoni Moda (didone serif, weight 500, optical size fixed at the minimum (opsz 6) so the hairlines, e.g. the bar of the e, stay visible even on ordinary screens), UI and body in Hanken Grotesk. White type over photographs on dark cocoa (#1b130f); cocoa-ink type (#2b1f19) on white elsewhere; one light green (#8fd6a6) for twine, rope, stars and the primary action. Both fonts self-hosted. Hairline rules (not boxes) separate things; reviews are ruled columns, not cards. Recognizable with the content removed: full-screen scenes alternating left and right, green-white twine on the left edge, stamped labels, stacked sheets with round top corners.
 
 STORY: The visitor understands in one screen that this is the artisanal gelateria in Piazza I Maggio, Lugo; believes it from four real reviews and the product families; and taps "Vieni a trovarci" (map) or the phone, with order-at-home as the secondary path.
 
@@ -25,6 +25,6 @@ SCROLL (user request 2026-12-27): nine full-screen scenes, each pinned for a 60v
 
 MEDIA (user material, 2026-12-28): hero = poured chocolate video loop; Pronto da gustare = cone; Coppe = branded cup; Mono porzione = top-down grid; Torte = torched meringue roll; Orari = the artisan at work; ordering = tub being filled; Recensioni = pink gelato in the tub; Dove ci trovi = shop interior. Christmas cakes were left out because they date the page.
 
-FORM: Own list position 1 world revised by the user to white-on-white typography with twine and stamps (originally pick card "Carta da pasticceria"). seed:d7b8817046c72656
+FORM: Own list position 1 world revised by the user to type on a bare ground with twine and stamps, then to full-screen photography (2026-12-28) (originally pick card "Carta da pasticceria"). seed:d7b8817046c72656
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
