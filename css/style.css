@@ -313,11 +313,13 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Apertura dei blocchi (un solo momento d'autore) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal-panel:not(.is-in) { clip-path: inset(-12px -12px 100% -12px); }
+  /* il ritaglio si apre solo verso il basso: sopra e ai lati resta larghissimo, cosi' il titolo che sale
+     (--p) mentre il blocco si sta ancora aprendo non viene tagliato dal bordo del pannello */
+  .js .reveal-panel:not(.is-in) { clip-path: inset(-100vh -100vw 100% -100vw); }
   .js .reveal-panel.is-in { animation: unfold 0.9s var(--ease) backwards; }
   @keyframes unfold {
-    from { clip-path: inset(-12px -12px 100% -12px); transform: translateY(18px); }
-    to   { clip-path: inset(-12px -12px -12px -12px); transform: translateY(0); }
+    from { clip-path: inset(-100vh -100vw 100% -100vw); transform: translateY(18px); }
+    to   { clip-path: inset(-100vh -100vw -12px -100vw); transform: translateY(0); }
   }
   .js .hero .reveal-panel.is-in { animation: unfold 1s var(--ease) 0.25s backwards; }
 }
