@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T17:31:19+00:00",
+  "generatedAt": "2026-12-28T15:38:27+00:00",
   "title": "Design System: Cremeria della Rocca",
   "extensions": {
     "colorMeta": {
@@ -196,12 +196,12 @@
       {
         "name": "dock-slide",
         "value": "0.55s translateY(105% to 0)",
-        "purpose": "Quick-action bar from halfway through the hero fade; leaves at Dove ci trovi."
+        "purpose": "Quick-action bar from halfway through the hero fade; leaves at Dove ci trovi and returns when its contacts fade."
       },
       {
         "name": "scene-progress",
         "value": "--p = clamp((scrollY - start) / runway, 0, 1), runway 60vh",
-        "purpose": "Scrubbed, no clock: title moves and scales to its corner, media opacity goes 0.5 to 1. Not used by the hero."
+        "purpose": "Scrubbed, no clock: title box moves and scales to its corner, subtitle box fades (1 - p), media opacity goes 0.5 to 1. Not used by the hero."
       },
       {
         "name": "hero-fade",

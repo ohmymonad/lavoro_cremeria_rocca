@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=unclip1">
+  <link rel="stylesheet" href="css/style.css?v=boxes1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,20 +67,22 @@
       <section class="stage scene scene--odd hero" id="top" data-scene data-fade-out data-slot="hero">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h1 data-title>La ricerca dell’eccellenza</h1>
-          <p class="hero__where">
-            <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
-            Piazza I Maggio, 8 &middot; Lugo (RA)
-          </p>
-          <div class="actions">
-            <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+I+Maggio+8+48022+Lugo+RA" rel="noopener">
+          <div class="scene__title" data-title><h1>La ricerca dell’eccellenza</h1></div>
+          <div class="scene__sub">
+            <p class="hero__where">
               <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
-              Vieni a trovarci
-            </a>
-            <a class="btn btn--ghost" href="tel:+3905451920146">
-              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
-              Chiama
-            </a>
+              Piazza I Maggio, 8 &middot; Lugo (RA)
+            </p>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+I+Maggio+8+48022+Lugo+RA" rel="noopener">
+                <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+                Vieni a trovarci
+              </a>
+              <a class="btn btn--ghost" href="tel:+3905451920146">
+                <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+                Chiama
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -93,8 +95,10 @@
       <section class="stage scene scene--even scene--reveal" data-scene data-slot="gelato" aria-labelledby="h-gelato">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-gelato" data-title>Pronto da gustare</h2>
-          <p class="stamp">I gusti cambiano in base al periodo</p>
+          <div class="scene__title" data-title><h2 id="h-gelato">Pronto da gustare</h2></div>
+          <div class="scene__sub">
+            <p class="stamp">I gusti cambiano in base al periodo</p>
+          </div>
         </div>
       </section>
       <div class="fade-gap" aria-hidden="true"></div>
@@ -104,8 +108,10 @@
       <section class="stage scene scene--odd" data-scene data-slot="coppe" aria-labelledby="h-coppe">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-coppe" data-title>Coppe</h2>
-          <p class="stamp">Per ogni gusto</p>
+          <div class="scene__title" data-title><h2 id="h-coppe">Coppe</h2></div>
+          <div class="scene__sub">
+            <p class="stamp">Per ogni gusto</p>
+          </div>
         </div>
       </section>
       <div class="runway" aria-hidden="true"></div>
@@ -114,7 +120,7 @@
       <section class="stage scene scene--even" data-scene data-slot="mono" aria-labelledby="h-mono">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-mono" data-title>Mono porzione</h2>
+          <div class="scene__title" data-title><h2 id="h-mono">Mono porzione</h2></div>
         </div>
       </section>
       <div class="runway" aria-hidden="true"></div>
@@ -123,13 +129,15 @@
       <section class="stage scene scene--odd" data-scene data-slot="torte" aria-labelledby="h-torte">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-torte" data-title>Torte</h2>
-          <p class="stamp">Per ogni occasione</p>
-          <p>Per prenotare una torta, chiamaci.</p>
-          <a class="btn btn--primary" href="tel:+3905451920146">
-            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
-            0545 1920146
-          </a>
+          <div class="scene__title" data-title><h2 id="h-torte">Torte</h2></div>
+          <div class="scene__sub">
+            <p class="stamp">Per ogni occasione</p>
+            <p>Per prenotare una torta, chiamaci.</p>
+            <a class="btn btn--primary" href="tel:+3905451920146">
+              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+              0545 1920146
+            </a>
+          </div>
         </div>
       </section>
       <div class="runway" aria-hidden="true"></div>
@@ -140,12 +148,14 @@
       <section class="stage scene scene--even" data-scene data-slot="orari" aria-labelledby="h-orari">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-orari" data-title>Orari</h2>
-          <p>Gli orari non sono ancora pubblicati online. Per sapere se siamo aperti, chiamaci prima di passare.</p>
-          <a class="btn btn--ghost" href="tel:+3905451920146">
-            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
-            0545 1920146
-          </a>
+          <div class="scene__title" data-title><h2 id="h-orari">Orari</h2></div>
+          <div class="scene__sub">
+            <p>Gli orari non sono ancora pubblicati online. Per sapere se siamo aperti, chiamaci prima di passare.</p>
+            <a class="btn btn--ghost" href="tel:+3905451920146">
+              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+              0545 1920146
+            </a>
+          </div>
         </div>
       </section>
       <div class="runway" aria-hidden="true"></div>
@@ -154,12 +164,14 @@
       <section class="stage scene scene--odd" data-scene data-slot="casa" aria-labelledby="h-casa">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-casa" data-title class="title--long">Fresco in ogni momento della giornata</h2>
-          <p>Puoi ordinare la tua vaschetta, torta o semifreddo comodamente da casa tua. Te lo portiamo anche a casa!</p>
-          <a class="btn btn--primary" href="https://cremeriadellarocca.company.site/" rel="noopener">
-            Ordina qui
-            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
+          <div class="scene__title title--long" data-title><h2 id="h-casa">Fresco in ogni momento della giornata</h2></div>
+          <div class="scene__sub">
+            <p>Puoi ordinare la tua vaschetta, torta o semifreddo comodamente da casa tua. Te lo portiamo anche a casa!</p>
+            <a class="btn btn--primary" href="https://cremeriadellarocca.company.site/" rel="noopener">
+              Ordina qui
+              <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
         </div>
       </section>
       <div class="runway" aria-hidden="true"></div>
@@ -171,29 +183,31 @@
       <section class="stage scene scene--even scene--reviews" data-scene data-slot="recensioni" aria-labelledby="h-rec">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-rec" data-title>I nostri clienti dicono</h2>
-          <ul class="reviews__list">
-            <li class="slip">
-              <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
-              <blockquote>Il migliore a Lugo e in provincia!</blockquote>
-              <p class="slip__src">Facebook</p>
-            </li>
-            <li class="slip">
-              <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
-              <blockquote>Gelato buonissimo con gusti particolari che non deludono mai.</blockquote>
-              <p class="slip__src">Tripadvisor</p>
-            </li>
-            <li class="slip">
-              <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
-              <blockquote>Gusti sempre buoni e spesso diversi (in base al periodo).</blockquote>
-              <p class="slip__src">Foursquare</p>
-            </li>
-            <li class="slip">
-              <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
-              <blockquote>Il gelato fresco a tutte le ore e dei gusti che sono una delizia per il palato. Bravissimi.</blockquote>
-              <p class="slip__src">Facebook</p>
-            </li>
-          </ul>
+          <div class="scene__title" data-title><h2 id="h-rec">I nostri clienti dicono</h2></div>
+          <div class="scene__sub">
+            <ul class="reviews__list">
+              <li class="slip">
+                <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
+                <blockquote>Il migliore a Lugo e in provincia!</blockquote>
+                <p class="slip__src">Facebook</p>
+              </li>
+              <li class="slip">
+                <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
+                <blockquote>Gelato buonissimo con gusti particolari che non deludono mai.</blockquote>
+                <p class="slip__src">Tripadvisor</p>
+              </li>
+              <li class="slip">
+                <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
+                <blockquote>Gusti sempre buoni e spesso diversi (in base al periodo).</blockquote>
+                <p class="slip__src">Foursquare</p>
+              </li>
+              <li class="slip">
+                <p class="stars" role="img" aria-label="5 stelle su 5"><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg><svg class="i i--star" aria-hidden="true"><use href="#i-star"/></svg></p>
+                <blockquote>Il gelato fresco a tutte le ore e dei gusti che sono una delizia per il palato. Bravissimi.</blockquote>
+                <p class="slip__src">Facebook</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
       <div class="runway" aria-hidden="true"></div>
@@ -205,29 +219,31 @@
       <section class="stage scene scene--odd scene--dove" data-scene data-slot="dove" aria-labelledby="h-dove">
         <div class="stage__media" aria-hidden="true"></div>
         <div class="unfold reveal-panel scene__panel">
-          <h2 id="h-dove" data-title>Dove ci trovi</h2>
-          <address class="dove__addr">Piazza I Maggio, 8<br>48022 Lugo (RA)</address>
+          <div class="scene__title" data-title><h2 id="h-dove">Dove ci trovi</h2></div>
+          <div class="scene__sub">
+            <address class="dove__addr">Piazza I Maggio, 8<br>48022 Lugo (RA)</address>
 
-          <div class="actions">
-            <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+I+Maggio+8+48022+Lugo+RA" rel="noopener">
-              <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
-              Come arrivare
-            </a>
-            <a class="btn btn--ghost" href="tel:+3905451920146">
-              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
-              0545 1920146
-            </a>
-            <a class="btn btn--ghost" href="tel:+393498477655">
-              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
-              349 8477655
-            </a>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+I+Maggio+8+48022+Lugo+RA" rel="noopener">
+                <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+                Come arrivare
+              </a>
+              <a class="btn btn--ghost" href="tel:+3905451920146">
+                <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+                0545 1920146
+              </a>
+              <a class="btn btn--ghost" href="tel:+393498477655">
+                <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+                349 8477655
+              </a>
+            </div>
+
+            <ul class="dove__links">
+              <li><a href="mailto:info@cremeriadellarocca.it"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>info@cremeriadellarocca.it</a></li>
+              <li><a href="https://www.instagram.com/cremeriadellaroccalugo/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
+              <li><a href="https://www.facebook.com/cremeriadellaroccalugo/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a></li>
+            </ul>
           </div>
-
-          <ul class="dove__links">
-            <li><a href="mailto:info@cremeriadellarocca.it"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>info@cremeriadellarocca.it</a></li>
-            <li><a href="https://www.instagram.com/cremeriadellaroccalugo/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
-            <li><a href="https://www.facebook.com/cremeriadellaroccalugo/" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a></li>
-          </ul>
         </div>
       </section>
       <div class="runway" aria-hidden="true"></div>
@@ -261,6 +277,6 @@
     </defs>
   </svg>
 
-  <script src="js/main.js?v=herofade1" defer></script>
+  <script src="js/main.js?v=boxes1" defer></script>
 </body>
 </html>

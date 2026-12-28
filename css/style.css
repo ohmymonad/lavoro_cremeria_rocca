@@ -124,7 +124,7 @@ p { margin: 0; text-wrap: pretty; }
   background: linear-gradient(to top, rgba(20, 12, 8, 0.78), rgba(20, 12, 8, 0.2) 65%, rgba(20, 12, 8, 0.35));
 }
 .stage:has(.stage__media.has-media) { color: #fff; }
-.stage:has(.stage__media.has-media) :is(.hero__where, .scene__panel > p:not(.stamp)) { color: rgba(255, 255, 255, 0.9); }
+.stage:has(.stage__media.has-media) :is(.hero__where, .scene__sub > p:not(.stamp)) { color: rgba(255, 255, 255, 0.9); }
 .stage:has(.stage__media.has-media) .stamp { color: #fff; }
 .stage:has(.stage__media.has-media) .btn--ghost { color: #fff; border-color: #fff; }
 .stage:has(.stage__media.has-media) .btn--ghost:hover { background: #fff; color: var(--ink); }
@@ -204,7 +204,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Etichetta timbrata ---------- */
 .stamp {
-  display: inline-block; align-self: start;
+  display: inline-block;
   font: 800 0.8rem/1 var(--ui); text-transform: uppercase; letter-spacing: 0.1em;
   color: var(--green-text); border: 2px solid currentColor; border-radius: 5px; padding: 0.55em 0.7em 0.5em;
   rotate: -2.5deg; opacity: 0.94;
@@ -226,7 +226,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .scene {
   position: sticky; top: 0; height: var(--vh);
-  display: grid; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
   padding: calc(var(--bar) + 24px) var(--pad) 72px calc(var(--twine) + var(--pad));
   border-radius: 22px 22px 0 0;
   box-shadow: inset 0 1px 0 var(--line);
@@ -249,9 +249,20 @@ p { margin: 0; text-wrap: pretty; }
 .scene .stage__media { opacity: calc(0.5 + 0.5 * var(--p, 0)); }
 .scene[data-fade-out] .stage__media { opacity: 1; }
 
-.scene__panel { display: grid; gap: 16px; justify-items: start; width: 100%; max-width: 560px; justify-self: start; }
-.scene__panel > p:not(.stamp):not(.hero__where) { color: var(--ink-soft); max-width: 36ch; }
-.scene--even .scene__panel { justify-self: end; justify-items: end; text-align: right; }
+/* ogni scena: box titolo + box sottotitolo, entrambe flex e attaccate (nessun margine fra le due) */
+.scene__panel { display: flex; flex-direction: column; width: 100%; max-width: 560px; justify-self: start; }
+.scene__title { display: flex; }
+.scene__title > * { font-size: inherit; }
+.scene__sub { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+/* spazio interno alla box: il timbro inclinato non tocca le discendenti del titolo */
+.scene__sub:has(> .stamp:first-child) { padding-top: 18px; }
+/* il sottotitolo svanisce mentre il titolo sale; mai nella prima scena, dove --p resta 0 */
+.scene__sub { opacity: calc(1 - var(--p, 0)); }
+.scene.is-sub-gone .scene__sub { pointer-events: none; }
+.scene__sub > p:not(.stamp):not(.hero__where) { color: var(--ink-soft); max-width: 36ch; }
+.scene--even .scene__panel { justify-self: end; text-align: right; }
+.scene--even .scene__title { justify-content: flex-end; }
+.scene--even .scene__sub { align-items: flex-end; }
 .scene--even .actions { justify-content: flex-end; }
 
 /* il titolone: fermo nella sua posizione naturale a p=0, nel suo angolo a p=1 */
@@ -267,8 +278,8 @@ p { margin: 0; text-wrap: pretty; }
 .scene--reviews [data-title], .scene--dove [data-title] { font-size: clamp(2.4rem, 11vw, 4.8rem); }
 
 /* ---------- Primo schermo ---------- */
-.hero__panel, .hero .scene__panel { max-width: 720px; gap: 18px; }
-.hero h1 { font-size: clamp(2.6rem, 12.2vw, 5.8rem); }
+.hero .scene__panel { max-width: 720px; }
+.hero .scene__sub { gap: 18px; }
 .hero__where { display: flex; align-items: center; gap: 0.5em; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); }
 .hero__where .i { color: var(--green-text); }
 .hero .actions { margin-top: 8px; }
@@ -277,7 +288,7 @@ p { margin: 0; text-wrap: pretty; }
 .scene--reviews .scene__panel { max-width: none; }
 .reviews__list {
   list-style: none; margin: 0 calc(-1 * var(--pad)) 0 0; padding: 12px var(--pad) 28px 0; width: calc(100% + var(--pad));
-  display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; text-align: left; justify-self: stretch;
+  display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; text-align: left;
   scrollbar-width: thin;
 }
 .slip {
@@ -290,7 +301,7 @@ p { margin: 0; text-wrap: pretty; }
 .slip__src { font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* ---------- Dove ci trovi ---------- */
-.scene--dove .scene__panel { gap: 22px; }
+.scene--dove .scene__sub { gap: 22px; }
 .dove__addr { font: 500 clamp(1.6rem, 7vw, 2.6rem)/1.15 var(--display); font-variation-settings: "opsz" 6; font-style: normal; letter-spacing: -0.01em; }
 .dove__links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
 .dove__links a { display: inline-flex; align-items: center; gap: 0.6em; min-height: 48px; text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; }
@@ -334,8 +345,8 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Schermi bassi: il contenuto resta dentro la schermata ---------- */
 @media (max-height: 720px) {
   .scene { padding-bottom: 40px; }
-  .scene__panel { gap: 10px; }
-  .scene--dove .scene__panel { gap: 12px; }
+  .scene__sub { gap: 10px; }
+  .scene--dove .scene__sub { gap: 12px; }
   .btn { min-height: 46px; }
   .dove__links a { min-height: 44px; }
   .scene .title--long { font-size: clamp(2rem, 8vw, 3.4rem); }
