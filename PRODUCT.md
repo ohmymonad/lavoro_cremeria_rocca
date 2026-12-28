@@ -52,7 +52,7 @@ Scroll choreography (binding; user decisions of 2026-12-27 and 2026-12-28; exact
 - In every section except the first and the last, scrolling moves the title box up to a corner on its own side (left in odd sections, right in even ones) while it shrinks, the subtitle fades out in half that scroll, and the background goes from 50% to 100% opacity. Then the next section slides over.
 - The first section only fades, from the first pixel of scroll, over the second one waiting beneath it. Its title never rises.
 - The last section (Dove ci trovi) ends the page: once it is presented, downward scrolling is fully blocked, both the real scroll and the global value the animations read. Nothing sits below it.
-- Animations depend only on the scroll position, never on the speed, size or number of scroll gestures; scrolling back retraces them exactly.
+- Scroll animations depend only on the scroll position, never on the speed, size or number of scroll gestures; scrolling back retraces them exactly.
 - When scrolling stops between two sections, the page settles on the nearer one with a real scroll. There is no CSS scroll-snap.
 
 ## Evidence on Hand
