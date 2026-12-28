@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T15:40:22+00:00",
+  "generatedAt": "2026-12-28T15:42:30+00:00",
   "title": "Design System: Cremeria della Rocca",
   "extensions": {
     "colorMeta": {
@@ -196,12 +196,12 @@
       {
         "name": "dock-slide",
         "value": "0.55s translateY(105% to 0)",
-        "purpose": "Quick-action bar from halfway through the hero fade; leaves at Dove ci trovi and returns when its contacts fade."
+        "purpose": "Quick-action bar from halfway through the hero fade; leaves at Dove ci trovi."
       },
       {
         "name": "scene-progress",
         "value": "--p = clamp((scrollY - start) / runway, 0, 1), runway 60vh",
-        "purpose": "Scrubbed, no clock: title box moves and scales to its corner, subtitle box fades (1 - 2p, gone at half runway), media opacity goes 0.5 to 1. Not used by the hero."
+        "purpose": "Scrubbed, no clock: title box moves and scales to its corner, subtitle box fades (1 - 2p, gone at half runway), media opacity goes 0.5 to 1. Not used by the hero or by the last scene, where the page ends."
       },
       {
         "name": "hero-fade",
@@ -302,7 +302,7 @@
   ],
   "narrative": {
     "northStar": "The Wrapped White Page",
-    "overview": "A white page where the type sits directly on the ground, like a pastry-shop counter wrapped for the day. The style is highly refined and elegant: restraint, generous white space and thin rules do the work that ornament would do elsewhere. There are no cards, no panels and no tinted fields. Structure comes from scale, hairline rules, a green-white twine running down the left edge, rope dividers between sections, and rubber-stamp labels. Large Bodoni Moda headings, light in colour and high in contrast, do the work a box would do elsewhere.\n\nThe page is dense in meaning and light in material: one ink (warm cocoa), one light green, white everywhere else. The green is the only colour and is spent on the twine, the single primary action and the stamps. Sections arrive as stacked sheets that pin and overlap on scroll, each with a soft shadow along its top edge, and unfold open when they enter the viewport. The hero only fades out over the second scene, its title still. Every other scene stays pinned for a 60vh runway during which its title rises and shrinks to a fixed corner (top-left in odd scenes, top-right in even ones) and the background goes from 50% to 100% opacity; progress is a pure function of scroll depth, so it is mirrored.\n\nWhen photos or video are supplied they do not sit in frames. They become the full-bleed background of their section, under a dark gradient, and the type on top turns white.",
+    "overview": "A white page where the type sits directly on the ground, like a pastry-shop counter wrapped for the day. The style is highly refined and elegant: restraint, generous white space and thin rules do the work that ornament would do elsewhere. There are no cards, no panels and no tinted fields. Structure comes from scale, hairline rules, a green-white twine running down the left edge, rope dividers between sections, and rubber-stamp labels. Large Bodoni Moda headings, light in colour and high in contrast, do the work a box would do elsewhere.\n\nThe page is dense in meaning and light in material: one ink (warm cocoa), one light green, white everywhere else. The green is the only colour and is spent on the twine, the single primary action and the stamps. Sections arrive as stacked sheets that pin and overlap on scroll, each with a soft shadow along its top edge, and unfold open when they enter the viewport. The hero only fades out over the second scene, its title still. The last scene ends the page, with no scrolling past it. Every other scene stays pinned for a 60vh runway during which its title rises and shrinks to a fixed corner (top-left in odd scenes, top-right in even ones) and the background goes from 50% to 100% opacity; progress is a pure function of scroll depth, so it is mirrored.\n\nWhen photos or video are supplied they do not sit in frames. They become the full-bleed background of their section, under a dark gradient, and the type on top turns white.",
     "keyCharacteristics": [
       "Highly refined: restraint, white space and thin rules over decoration.",
       "White ground (#ffffff) with cocoa type set straight onto it, no containers.",

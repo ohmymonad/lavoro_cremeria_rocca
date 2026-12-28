@@ -46,8 +46,10 @@ html {
   background: var(--paper);
   scrollbar-color: var(--green-line) var(--paper);
 }
+html.at-end { overscroll-behavior-y: none; } /* ultima scena: nemmeno il rimbalzo elastico */
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--body);
   font-size: 1.0625rem;
@@ -214,13 +216,14 @@ p { margin: 0; text-wrap: pretty; }
    Ogni sezione e' una scena alta quanto lo schermo, inchiodata (sticky) per una "corsa" di scorrimento
    (.runway). In quella corsa il titolone sale e si rimpicciolisce fino al suo angolo fisso (in alto a
    sinistra nelle scene dispari, in alto a destra nelle pari) e lo sfondo passa dal 50% al 100% di opacita'.
-   Eccezione: la prima scena non ha corsa; titolo fermo, sfondo pieno, solo dissolvenza.
+   Eccezioni: la prima e l'ultima scena non hanno corsa; titolo fermo, sfondo pieno. La prima sfuma, l'ultima
+   chiude la pagina: arrivati li' lo scorrimento e' finito, quello vero e quello letto dalle animazioni.
    L'avanzamento --p (0..1) e' scritto da js/main.js ed e' una funzione pura della sola posizione di
    scorrimento: nessuna transizione o animazione a tempo sulle proprieta' che dipendono da --p. */
 .deck { position: relative; }
 .anchor { display: block; height: 0; }
 .runway { height: var(--runway); }
-.runway--none { height: 0; } /* prima scena: titolo fermo, solo dissolvenza */
+.runway--none { height: 0; } /* prima scena: titolo fermo, solo dissolvenza; ultima: la pagina finisce qui */
 /* tratto di scorrimento in cui la prima scena sfuma e rivela la seconda, gia' ferma sotto di lei */
 .fade-gap { height: var(--vh); }
 
@@ -247,7 +250,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* sfondo (foto o video): 50% all'ingresso, 100% a corsa completata */
 .scene .stage__media { opacity: calc(0.5 + 0.5 * var(--p, 0)); }
-.scene[data-fade-out] .stage__media { opacity: 1; }
+.scene:has(+ .runway--none) .stage__media { opacity: 1; }
 
 /* ogni scena: box titolo + box sottotitolo, entrambe flex e attaccate (nessun margine fra le due) */
 .scene__panel { display: flex; flex-direction: column; width: 100%; max-width: 560px; justify-self: start; }
@@ -307,7 +310,8 @@ p { margin: 0; text-wrap: pretty; }
 .dove__links a { display: inline-flex; align-items: center; gap: 0.6em; min-height: 48px; text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; }
 .dove__links a:hover { border-bottom-color: currentColor; }
 
-.foot { padding: 22px var(--pad) 120px calc(var(--twine) + var(--pad)); border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-soft); }
+/* il pie' di pagina sta dentro l'ultima schermata: non aggiunge altezza da scorrere */
+.foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px var(--pad) 12px calc(var(--twine) + var(--pad)); border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-soft); }
 
 /* ---------- Barra rapida ---------- */
 .dock {
@@ -351,6 +355,9 @@ p { margin: 0; text-wrap: pretty; }
   .dove__links a { min-height: 44px; }
   .scene .title--long { font-size: clamp(2rem, 8vw, 3.4rem); }
 }
+
+/* molto bassi: il pie' di pagina ripete nome e indirizzo, lascia il posto ai contatti */
+@media (max-height: 660px) { .foot { display: none; } }
 
 /* ---------- Telefoni: bottoni a tutta larghezza ---------- */
 @media (max-width: 559px) {

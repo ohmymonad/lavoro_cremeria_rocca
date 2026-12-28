@@ -34,6 +34,9 @@
    * scrollY: f = progressAt(scrollY, fine corsa della prima, lunghezza del tratto .fade-gap),
    * opacita' = 1 - f. In salita e' lo stesso valore al contrario: nessun effetto "slot machine".
    *
+   * FINE PAGINA: l'ultima scena non ha corsa (.runway--none) e niente la segue, quindi il massimo di
+   * window.scrollY coincide con il suo inizio: li' lo scorrimento vero e --progress (= 1) finiscono insieme.
+   *
    * PUNTI DI RIPOSO: lo scorrimento e' libero dentro una corsa (p tra 0 e 1: e' lo scorrimento che
    * muove i titoli). Il tratto in cui una scena ne copre un'altra, da fine corsa (p = 1) all'inizio
    * della corsa successiva, e' solo transito: se lo scorrimento si ferma li', la pagina si assesta
@@ -113,10 +116,10 @@
         sc.el.classList.toggle("is-sub-gone", p > 0.25); // sottotitolo quasi svanito: non cliccabile
       }
     });
-    if (dock && scenes.length) { // barra rapida: da meta' dissolvenza del primo schermo, sull'ultimo torna quando i contatti svaniscono
+    if (dock && scenes.length) { // barra rapida: da meta' dissolvenza del primo schermo, non sull'ultimo
       var first = scenes[0], last = scenes[scenes.length - 1];
-      var contactsGone = last.runway > 0 && y > last.start + last.runway / 4;
-      dock.classList.toggle("is-on", y >= first.start + first.runway + first.fadeLen / 2 && (y < last.start - 1 || contactsGone));
+      root.classList.toggle("at-end", y >= last.start - 1);
+      dock.classList.toggle("is-on", y >= first.start + first.runway + first.fadeLen / 2 && y < last.start - 1);
     }
   }
 
